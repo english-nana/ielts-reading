@@ -227,6 +227,28 @@ window.READING_GUIDES = {
     workedExample: {
       title: "Ví dụ minh hoạ: UNIVERSITIES (NO MORE THAN THREE WORDS)",
       passageHtml: `Religion was central to the curriculum of early European universities... By the end of the <span class="wk-hl-kw">1800s</span>, the <span class="wk-hl-kw">German university model</span>, based on <span class="wk-hl-ans">more liberal values</span>, <span class="wk-hl-kw">had spread</span> around the world. Universities concentrated on science in the <span class="wk-hl-kw">19th and 20th centuries</span>, and became <span class="wk-hl-ans">increasingly accessible to</span> <span class="wk-hl-kw">the masses</span>. [...] In some countries, universities are predominantly <span class="wk-hl-kw">funded by the state</span>, while in others, funding may come from <span class="wk-hl-kw">donors</span> or from <span class="wk-hl-ans">fees which students attending the university must pay</span>.`,
+      sentences: [
+        {
+          id: "wk-gf-1",
+          html: `Religion was central to the curriculum of early European universities...`,
+          vi: "Tôn giáo là yếu tố trung tâm trong chương trình giảng dạy của các trường đại học châu Âu thời kỳ đầu..."
+        },
+        {
+          id: "wk-gf-2",
+          html: `By the end of the <span class="wk-hl-kw">1800s</span>, the <span class="wk-hl-kw">German university model</span>, based on <span class="wk-hl-ans">more liberal values</span>, <span class="wk-hl-kw">had spread</span> around the world.`,
+          vi: "Đến cuối những năm 1800, mô hình đại học của Đức, dựa trên các giá trị tự do hơn, đã lan rộng ra khắp thế giới."
+        },
+        {
+          id: "wk-gf-3",
+          html: `Universities concentrated on science in the <span class="wk-hl-kw">19th and 20th centuries</span>, and became <span class="wk-hl-ans">increasingly accessible to</span> <span class="wk-hl-kw">the masses</span>.`,
+          vi: "Các trường đại học tập trung vào khoa học trong thế kỷ 19 và 20, và ngày càng dễ tiếp cận hơn đối với đại chúng."
+        },
+        {
+          id: "wk-gf-4",
+          html: `[...] In some countries, universities are predominantly <span class="wk-hl-kw">funded by the state</span>, while in others, funding may come from <span class="wk-hl-kw">donors</span> or from <span class="wk-hl-ans">fees which students attending the university must pay</span>.`,
+          vi: "Ở một số quốc gia, các trường đại học chủ yếu được nhà nước tài trợ, trong khi ở những nước khác, nguồn kinh phí có thể đến từ các nhà tài trợ hoặc từ học phí mà sinh viên theo học đại học phải đóng."
+        }
+      ],
       items: [
         {
           num: 1,
@@ -304,6 +326,28 @@ window.READING_GUIDES = {
     workedExample: {
       title: "Ví dụ minh hoạ: THE MEANING OF 'GENIUS' (A. Hume · B. Kant · C. Schopenhauer · D. Russell)",
       passageHtml: `In the philosophy of <span class="wk-hl-name">David Hume</span>, a genius is seen by others as a person <span class="wk-hl-kw">disconnected from society</span>, who works remotely, away from the rest of the world. For <span class="wk-hl-name">Immanuel Kant</span>, genius is the ability to <span class="wk-hl-kw">independently arrive at and understand concepts that would normally have to be taught by another person</span>. <span class="wk-hl-name">Arthur Schopenhauer</span> defined a genius as someone in whom intellect predominates over "will". According to <span class="wk-hl-name">Bertrand Russell</span>, a genius possesses unique qualities and talents that make him or her <span class="wk-hl-kw">especially valuable to society</span>.`,
+      sentences: [
+        {
+          id: "wk-mn-1",
+          html: `In the philosophy of <span class="wk-hl-name">David Hume</span>, a genius is seen by others as a person <span class="wk-hl-kw">disconnected from society</span>, who works remotely, away from the rest of the world.`,
+          vi: "Trong triết học của David Hume, một thiên tài được người khác nhìn nhận là người tách biệt khỏi xã hội, làm việc từ xa và tránh xa phần còn lại của thế giới."
+        },
+        {
+          id: "wk-mn-2",
+          html: `For <span class="wk-hl-name">Immanuel Kant</span>, genius is the ability to <span class="wk-hl-kw">independently arrive at and understand concepts that would normally have to be taught by another person</span>.`,
+          vi: "Đối với Immanuel Kant, thiên tài là khả năng tự mình đi đến và hiểu những khái niệm mà thông thường phải được người khác dạy."
+        },
+        {
+          id: "wk-mn-3",
+          html: `<span class="wk-hl-name">Arthur Schopenhauer</span> defined a genius as someone in whom intellect predominates over "will".`,
+          vi: "Arthur Schopenhauer định nghĩa thiên tài là người mà trí tuệ chiếm ưu thế hơn so với \"ý chí\"."
+        },
+        {
+          id: "wk-mn-4",
+          html: `According to <span class="wk-hl-name">Bertrand Russell</span>, a genius possesses unique qualities and talents that make him or her <span class="wk-hl-kw">especially valuable to society</span>.`,
+          vi: "Theo Bertrand Russell, một thiên tài sở hữu những phẩm chất và tài năng độc đáo khiến họ trở nên đặc biệt có giá trị đối với xã hội."
+        }
+      ],
       items: [
         {
           num: 1,
@@ -382,6 +426,33 @@ window.READING_GUIDES = {
     workedExample: {
       title: "Ví dụ minh hoạ: The Library of Congress",
       passageHtml: `The world's largest collection of maps resides in the basement of the <span class="wk-hl-name">Library of Congress</span> in Washington, D.C. The collection, consisting of up to 4.6 million map sheets and 63,000 atlases, includes magnificent bound <span class="wk-hl-kw">collections</span> of elaborate maps – the pride of the golden age of <span class="wk-hl-kw">Dutch</span> cartography. In the <span class="wk-hl-kw">reading room</span>, scholars, wearing thin cotton gloves to protect the <span class="wk-hl-kw">fragile</span> sheets, examine <span class="wk-hl-kw">ancient maps</span> with magnifying glasses. Across the room people sit at their <span class="wk-hl-kw">computer</span> screens, studying the latest maps. With their prodigious memories, computers are able to store data about people, places and environments – the stuff of maps – and almost instantly <span class="wk-hl-ans">information is displayed on the screen in the desired geographic context, and at the click of a button, a print-out of the map appears</span>.`,
+      sentences: [
+        {
+          id: "wk-mc-1",
+          html: `The world's largest collection of maps resides in the basement of the <span class="wk-hl-name">Library of Congress</span> in Washington, D.C.`,
+          vi: "Bộ sưu tập bản đồ lớn nhất thế giới nằm ở tầng hầm của Thư viện Quốc hội tại Washington, D.C."
+        },
+        {
+          id: "wk-mc-2",
+          html: `The collection, consisting of up to 4.6 million map sheets and 63,000 atlases, includes magnificent bound <span class="wk-hl-kw">collections</span> of elaborate maps – the pride of the golden age of <span class="wk-hl-kw">Dutch</span> cartography.`,
+          vi: "Bộ sưu tập này gồm tới 4,6 triệu tờ bản đồ và 63.000 tập bản đồ, bao gồm những bộ sưu tập bản đồ công phu được đóng bìa tráng lệ – niềm tự hào của thời kỳ hoàng kim ngành bản đồ học Hà Lan."
+        },
+        {
+          id: "wk-mc-3",
+          html: `In the <span class="wk-hl-kw">reading room</span>, scholars, wearing thin cotton gloves to protect the <span class="wk-hl-kw">fragile</span> sheets, examine <span class="wk-hl-kw">ancient maps</span> with magnifying glasses.`,
+          vi: "Trong phòng đọc, các học giả đeo găng tay vải mỏng để bảo vệ những tờ bản đồ dễ rách, xem xét các bản đồ cổ bằng kính lúp."
+        },
+        {
+          id: "wk-mc-4",
+          html: `Across the room people sit at their <span class="wk-hl-kw">computer</span> screens, studying the latest maps.`,
+          vi: "Ở phía bên kia căn phòng, mọi người ngồi trước màn hình máy tính để nghiên cứu những bản đồ mới nhất."
+        },
+        {
+          id: "wk-mc-5",
+          html: `With their prodigious memories, computers are able to store data about people, places and environments – the stuff of maps – and almost instantly <span class="wk-hl-ans">information is displayed on the screen in the desired geographic context, and at the click of a button, a print-out of the map appears</span>.`,
+          vi: "Nhờ bộ nhớ khổng lồ, máy tính có thể lưu trữ dữ liệu về con người, địa điểm và môi trường – những chất liệu tạo nên bản đồ – và gần như ngay lập tức thông tin được hiển thị trên màn hình theo ngữ cảnh địa lý mong muốn, và chỉ với một cú nhấp nút, bản in của tấm bản đồ sẽ hiện ra."
+        }
+      ],
       items: [
         {
           num: 1,
@@ -454,6 +525,18 @@ window.READING_GUIDES = {
     workedExample: {
       title: "Ví dụ minh hoạ: Phân biệt tìm CHI TIẾT CỤ THỂ (không phải ý chính)",
       passageHtml: `<strong>Paragraph A:</strong> Teaching has existed in Oxford since the 11th century, and the role of tutors was documented in the 15th century, when Oxford tutors were described as 'having responsibility for the conduct and instruction of their younger colleagues'. Thus, <span class="wk-hl-ans">the early role of the tutor was both pastoral as well as academic</span>.`,
+      sentences: [
+        {
+          id: "wk-mi-1",
+          html: `<strong>Paragraph A:</strong> Teaching has existed in Oxford since the 11th century, and the role of tutors was documented in the 15th century, when Oxford tutors were described as 'having responsibility for the conduct and instruction of their younger colleagues'.`,
+          vi: "Việc giảng dạy đã tồn tại ở Oxford từ thế kỷ 11, và vai trò của gia sư được ghi chép lại vào thế kỷ 15, khi các gia sư Oxford được mô tả là \"có trách nhiệm về hạnh kiểm và việc hướng dẫn các đồng nghiệp trẻ tuổi hơn\"."
+        },
+        {
+          id: "wk-mi-2",
+          html: `Thus, <span class="wk-hl-ans">the early role of the tutor was both pastoral as well as academic</span>.`,
+          vi: "Vì vậy, vai trò ban đầu của người gia sư vừa mang tính chăm lo đời sống tinh thần vừa mang tính học thuật."
+        }
+      ],
       items: [
         {
           num: 1,

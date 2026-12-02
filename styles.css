@@ -2106,15 +2106,11 @@ button, input, select, textarea {
 }
 
 .sent-vi-inline {
-  display: inline-block;
-  margin: 2px 4px;
-  padding: 2px 8px;
-  background: #EFF6FF;
-  border: 1px solid #BFDBFE;
-  border-radius: 4px;
-  color: #1D4ED8;
-  font-size: 13.5px;
-  line-height: 1.55;
+  display: inline;
+  color: #2563EB;
+  font-weight: 400;
+  font-style: normal;
+  cursor: pointer;
 }
 
 .scan-mark-name {

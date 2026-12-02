@@ -3975,10 +3975,30 @@
             </div>
 
             <div class="worked-example-box">
-              <div style="font-size:13px;font-weight:900;color:#18181B;">
-                🔍 ${escapeHtml(guide.workedExample.title)}
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <div style="font-size:13px;font-weight:900;color:#18181B;">
+                  🔍 ${escapeHtml(guide.workedExample.title)}
+                </div>
+                ${
+                  Array.isArray(guide.workedExample.sentences) && guide.workedExample.sentences.length > 0
+                    ? `<span style="font-size:11.5px;font-weight:600;color:#2563EB;">🌐 Bấm vào từng câu để xem dịch</span>`
+                    : ""
+                }
               </div>
-              <div class="worked-passage">${guide.workedExample.passageHtml}</div>
+              <div class="worked-passage">${
+                Array.isArray(guide.workedExample.sentences) && guide.workedExample.sentences.length > 0
+                  ? guide.workedExample.sentences
+                      .map(sent => {
+                        const isTransOpen = Boolean(state.revealedTranslations[sent.id]);
+                        return `<span class="passage-sentence translate-ready" data-wk-sentence-id="${escapeHtml(sent.id)}" title="Bấm để xem/ẩn bản dịch">${sent.html}</span>${
+                          isTransOpen
+                            ? ` <span class="sent-vi-inline" data-wk-sentence-id="${escapeHtml(sent.id)}" title="Bấm để ẩn bản dịch">${escapeHtml(sent.vi)}</span>`
+                            : ""
+                        } `;
+                      })
+                      .join("")
+                  : guide.workedExample.passageHtml
+              }</div>
               <div class="worked-q-list">
                 ${guide.workedExample.items
                   .map(it => {
@@ -4546,7 +4566,9 @@
                             class="passage-sentence ${clickable ? "translate-ready" : ""} ${hlColor ? `user-hl hl-${hlColor}` : ""} ${isEv ? "evidence-active" : ""}"
                             data-sentence-id="${escapeHtml(sent.id)}"
                           >${decorateSentenceText(sent.en, ex, sent.id, exState)}</span>${
-                            isTransOpen ? `<span class="sent-vi-inline">${escapeHtml(sent.vi)}</span>` : ""
+                            isTransOpen
+                              ? ` <span class="sent-vi-inline" data-sentence-id="${escapeHtml(sent.id)}" title="Bấm để ẩn bản dịch">${escapeHtml(sent.vi)}</span>`
+                              : ""
                           } `;
                         })
                         .join("")}
@@ -5640,6 +5662,18 @@
       };
     }
 
+    // Click-to-translate on worked example sentences
+    document.querySelectorAll("[data-wk-sentence-id]").forEach(el => {
+      el.onclick = () => {
+        const sel = window.getSelection ? window.getSelection() : null;
+        if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
+        const sId = el.getAttribute("data-wk-sentence-id");
+        if (!sId) return;
+        state.revealedTranslations[sId] = !state.revealedTranslations[sId];
+        renderApp();
+      };
+    });
+
     // Practice Room Controls
     const btnBackDash = document.getElementById("btn-back-dashboard");
     if (btnBackDash) {
@@ -5676,7 +5710,7 @@
       // Click sentences for inline translation when Translate mode is active
       document.querySelectorAll("[data-sentence-id]").forEach(el => {
         el.onclick = () => {
-          if (!state.translateModeActive) return;
+          if (!state.translateModeActive && !el.classList.contains("sent-vi-inline")) return;
           const sel = window.getSelection ? window.getSelection() : null;
           if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
 
