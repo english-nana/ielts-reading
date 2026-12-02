@@ -709,7 +709,10 @@ window.WRITING_UNITS = [
                       "I",
                       "you"
                     ],
-                    "answer": "I am fine thank you"
+                    "answer": "I am fine thank you",
+                    "acceptedAnswers": [
+                      "Thank you I am fine"
+                    ]
                   },
                   {
                     "num": 3,
@@ -720,7 +723,10 @@ window.WRITING_UNITS = [
                       "is",
                       "well"
                     ],
-                    "answer": "She is very well today"
+                    "answer": "She is very well today",
+                    "acceptedAnswers": [
+                      "Today she is very well"
+                    ]
                   }
                 ]
               }
@@ -1103,7 +1109,10 @@ window.WRITING_UNITS = [
                       "Please",
                       "write"
                     ],
-                    "answer": "Please write your name"
+                    "answer": "Please write your name",
+                    "acceptedAnswers": [
+                      "Write your name please"
+                    ]
                   }
                 ]
               }
@@ -1565,7 +1574,12 @@ window.WRITING_UNITS = [
                   {
                     "num": 1,
                     "prompt": "I is fine thank you.",
-                    "answer": "I am fine thank you."
+                    "answer": "I am fine thank you.",
+                    "acceptedAnswers": [
+                      "I'm fine thank you.",
+                      "I am fine thanks.",
+                      "I'm fine thanks."
+                    ]
                   }
                 ]
               }
@@ -2580,7 +2594,10 @@ window.WRITING_UNITS = [
                       "the",
                       "of"
                     ],
-                    "answer": "Berlin is the capital of Germany"
+                    "answer": "Berlin is the capital of Germany",
+                    "acceptedAnswers": [
+                      "The capital of Germany is Berlin"
+                    ]
                   }
                 ]
               }
@@ -4814,7 +4831,10 @@ window.WRITING_UNITS = [
                     "num": 3,
                     "before": "9:15 →  past nine",
                     "after": "",
-                    "answer": "quarter"
+                    "answer": "quarter",
+                    "acceptedAnswers": [
+                      "a quarter"
+                    ]
                   }
                 ]
               },
@@ -6276,7 +6296,10 @@ window.WRITING_UNITS = [
                       "my",
                       "friend"
                     ],
-                    "answer": "Lucas is my best friend"
+                    "answer": "Lucas is my best friend",
+                    "acceptedAnswers": [
+                      "My best friend is Lucas"
+                    ]
                   },
                   {
                     "num": 2,
@@ -7317,7 +7340,10 @@ window.WRITING_UNITS = [
                       "and",
                       "tall"
                     ],
-                    "answer": "He is tall and slim"
+                    "answer": "He is tall and slim",
+                    "acceptedAnswers": [
+                      "He is slim and tall"
+                    ]
                   },
                   {
                     "num": 2,
@@ -8767,7 +8793,10 @@ window.WRITING_UNITS = [
                       "happy",
                       "very"
                     ],
-                    "answer": "She is very happy today"
+                    "answer": "She is very happy today",
+                    "acceptedAnswers": [
+                      "Today she is very happy"
+                    ]
                   },
                   {
                     "num": 2,
@@ -9091,7 +9120,10 @@ window.WRITING_UNITS = [
                       "hungry",
                       "thirsty"
                     ],
-                    "answer": "I am hungry and thirsty"
+                    "answer": "I am hungry and thirsty",
+                    "acceptedAnswers": [
+                      "I am thirsty and hungry"
+                    ]
                   },
                   {
                     "num": 2,
@@ -9102,7 +9134,10 @@ window.WRITING_UNITS = [
                       "The",
                       "now"
                     ],
-                    "answer": "The children are sleepy now"
+                    "answer": "The children are sleepy now",
+                    "acceptedAnswers": [
+                      "Now the children are sleepy"
+                    ]
                   }
                 ]
               }
@@ -11716,7 +11751,10 @@ window.WRITING_UNITS = [
                       "I",
                       "wash"
                     ],
-                    "answer": "I wash my face before breakfast."
+                    "answer": "I wash my face before breakfast.",
+                    "acceptedAnswers": [
+                      "Before breakfast I wash my face."
+                    ]
                   },
                   {
                     "num": 2,
@@ -11729,7 +11767,10 @@ window.WRITING_UNITS = [
                       "We",
                       "get"
                     ],
-                    "answer": "We get ready at half past seven."
+                    "answer": "We get ready at half past seven.",
+                    "acceptedAnswers": [
+                      "At half past seven we get ready."
+                    ]
                   },
                   {
                     "num": 3,
@@ -11741,7 +11782,10 @@ window.WRITING_UNITS = [
                       "eat",
                       "They"
                     ],
-                    "answer": "They eat together in the morning."
+                    "answer": "They eat together in the morning.",
+                    "acceptedAnswers": [
+                      "In the morning they eat together."
+                    ]
                   },
                   {
                     "num": 4,
@@ -12105,7 +12149,10 @@ window.WRITING_UNITS = [
                       "study",
                       "afternoon."
                     ],
-                    "answer": "They study together in the afternoon."
+                    "answer": "They study together in the afternoon.",
+                    "acceptedAnswers": [
+                      "In the afternoon they study together."
+                    ]
                   },
                   {
                     "num": 3,
@@ -12118,7 +12165,12 @@ window.WRITING_UNITS = [
                       "evening.",
                       "in"
                     ],
-                    "answer": "We relax at home in the evening."
+                    "answer": "We relax at home in the evening.",
+                    "acceptedAnswers": [
+                      "We relax in the evening at home.",
+                      "In the evening we relax at home.",
+                      "At home we relax in the evening."
+                    ]
                   },
                   {
                     "num": 4,
@@ -12131,7 +12183,10 @@ window.WRITING_UNITS = [
                       "are",
                       "streets"
                     ],
-                    "answer": "The streets are quiet late at night."
+                    "answer": "The streets are quiet late at night.",
+                    "acceptedAnswers": [
+                      "Late at night the streets are quiet."
+                    ]
                   }
                 ]
               }
@@ -12483,7 +12538,10 @@ window.WRITING_UNITS = [
                       "travel",
                       "school"
                     ],
-                    "answer": "We travel to school by train."
+                    "answer": "We travel to school by train.",
+                    "acceptedAnswers": [
+                      "We travel by train to school."
+                    ]
                   },
                   {
                     "num": 3,
@@ -12496,7 +12554,10 @@ window.WRITING_UNITS = [
                       "home",
                       "my"
                     ],
-                    "answer": "I walk home after my last lesson."
+                    "answer": "I walk home after my last lesson.",
+                    "acceptedAnswers": [
+                      "After my last lesson I walk home."
+                    ]
                   },
                   {
                     "num": 4,
@@ -12508,7 +12569,10 @@ window.WRITING_UNITS = [
                       "some",
                       "do"
                     ],
-                    "answer": "They do some exercise before dinner."
+                    "answer": "They do some exercise before dinner.",
+                    "acceptedAnswers": [
+                      "Before dinner they do some exercise."
+                    ]
                   }
                 ]
               }
@@ -12829,7 +12893,10 @@ window.WRITING_UNITS = [
                       "up",
                       "We"
                     ],
-                    "answer": "We get up at half past six."
+                    "answer": "We get up at half past six.",
+                    "acceptedAnswers": [
+                      "At half past six we get up."
+                    ]
                   },
                   {
                     "num": 3,
@@ -12841,7 +12908,11 @@ window.WRITING_UNITS = [
                       "before",
                       "your"
                     ],
-                    "answer": "Please brush your teeth before school."
+                    "answer": "Please brush your teeth before school.",
+                    "acceptedAnswers": [
+                      "Brush your teeth before school please.",
+                      "Before school please brush your teeth."
+                    ]
                   },
                   {
                     "num": 4,
@@ -12853,7 +12924,10 @@ window.WRITING_UNITS = [
                       "dressed",
                       "in"
                     ],
-                    "answer": "They get dressed in their bedrooms."
+                    "answer": "They get dressed in their bedrooms.",
+                    "acceptedAnswers": [
+                      "In their bedrooms they get dressed."
+                    ]
                   }
                 ]
               }
@@ -13158,7 +13232,10 @@ window.WRITING_UNITS = [
                       "We",
                       "take"
                     ],
-                    "answer": "We take a shower after the game."
+                    "answer": "We take a shower after the game.",
+                    "acceptedAnswers": [
+                      "After the game we take a shower."
+                    ]
                   },
                   {
                     "num": 2,
@@ -13170,7 +13247,11 @@ window.WRITING_UNITS = [
                       "before",
                       "breakfast."
                     ],
-                    "answer": "Please wash your face before breakfast."
+                    "answer": "Please wash your face before breakfast.",
+                    "acceptedAnswers": [
+                      "Wash your face before breakfast please.",
+                      "Before breakfast please wash your face."
+                    ]
                   },
                   {
                     "num": 3,
@@ -13197,7 +13278,10 @@ window.WRITING_UNITS = [
                       "have",
                       "half"
                     ],
-                    "answer": "They have lunch at half past twelve."
+                    "answer": "They have lunch at half past twelve.",
+                    "acceptedAnswers": [
+                      "At half past twelve they have lunch."
+                    ]
                   }
                 ]
               }
@@ -13502,7 +13586,10 @@ window.WRITING_UNITS = [
                       "before",
                       "meal."
                     ],
-                    "answer": "We do homework before our evening meal."
+                    "answer": "We do homework before our evening meal.",
+                    "acceptedAnswers": [
+                      "Before our evening meal we do homework."
+                    ]
                   },
                   {
                     "num": 2,
@@ -13515,7 +13602,10 @@ window.WRITING_UNITS = [
                       "exercise",
                       "do"
                     ],
-                    "answer": "I do some exercise after my classes."
+                    "answer": "I do some exercise after my classes.",
+                    "acceptedAnswers": [
+                      "After my classes I do some exercise."
+                    ]
                   },
                   {
                     "num": 3,
@@ -13528,7 +13618,10 @@ window.WRITING_UNITS = [
                       "They",
                       "kitchen."
                     ],
-                    "answer": "They cook dinner in the family kitchen."
+                    "answer": "They cook dinner in the family kitchen.",
+                    "acceptedAnswers": [
+                      "In the family kitchen they cook dinner."
+                    ]
                   },
                   {
                     "num": 4,
@@ -13772,7 +13865,11 @@ window.WRITING_UNITS = [
                       "wake",
                       "up"
                     ],
-                    "answer": "I usually wake up before my alarm rings."
+                    "answer": "I usually wake up before my alarm rings.",
+                    "acceptedAnswers": [
+                      "Usually I wake up before my alarm rings.",
+                      "Before my alarm rings I usually wake up."
+                    ]
                   },
                   {
                     "num": 2,
@@ -13799,7 +13896,14 @@ window.WRITING_UNITS = [
                       "sometimes",
                       "evening."
                     ],
-                    "answer": "We sometimes cook together in the evening."
+                    "answer": "We sometimes cook together in the evening.",
+                    "acceptedAnswers": [
+                      "Sometimes we cook together in the evening.",
+                      "We cook together sometimes in the evening.",
+                      "We cook together in the evening sometimes.",
+                      "In the evening we sometimes cook together.",
+                      "In the evening sometimes we cook together."
+                    ]
                   },
                   {
                     "num": 4,
@@ -13813,7 +13917,10 @@ window.WRITING_UNITS = [
                       "last",
                       "class."
                     ],
-                    "answer": "She is often tired after her last class."
+                    "answer": "She is often tired after her last class.",
+                    "acceptedAnswers": [
+                      "After her last class she is often tired."
+                    ]
                   }
                 ]
               },
@@ -14206,7 +14313,10 @@ window.WRITING_UNITS = [
                       "There",
                       "are"
                     ],
-                    "answer": "There are eight flats in this building."
+                    "answer": "There are eight flats in this building.",
+                    "acceptedAnswers": [
+                      "In this building there are eight flats."
+                    ]
                   },
                   {
                     "num": 3,
@@ -14543,7 +14653,10 @@ window.WRITING_UNITS = [
                     "num": 3,
                     "before": "Instead of walking up steps, we take the .",
                     "after": "",
-                    "answer": "lift"
+                    "answer": "lift",
+                    "acceptedAnswers": [
+                      "elevator"
+                    ]
                   },
                   {
                     "num": 4,
@@ -14584,7 +14697,10 @@ window.WRITING_UNITS = [
                       "two",
                       "the"
                     ],
-                    "answer": "There are two windows in the kitchen."
+                    "answer": "There are two windows in the kitchen.",
+                    "acceptedAnswers": [
+                      "In the kitchen there are two windows."
+                    ]
                   },
                   {
                     "num": 3,
@@ -14949,7 +15065,11 @@ window.WRITING_UNITS = [
                       "in",
                       "upstairs"
                     ],
-                    "answer": "The bedrooms are upstairs in our house."
+                    "answer": "The bedrooms are upstairs in our house.",
+                    "acceptedAnswers": [
+                      "The bedrooms in our house are upstairs.",
+                      "In our house the bedrooms are upstairs."
+                    ]
                   },
                   {
                     "num": 2,
@@ -14961,7 +15081,11 @@ window.WRITING_UNITS = [
                       "have",
                       "small"
                     ],
-                    "answer": "We have a small kitchen downstairs."
+                    "answer": "We have a small kitchen downstairs.",
+                    "acceptedAnswers": [
+                      "We have a small downstairs kitchen.",
+                      "Downstairs we have a small kitchen."
+                    ]
                   },
                   {
                     "num": 3,
@@ -14974,7 +15098,14 @@ window.WRITING_UNITS = [
                       "room",
                       "three"
                     ],
-                    "answer": "This bright room has three large windows."
+                    "answer": "This bright room has three large windows.",
+                    "acceptedAnswers": [
+                      "This large room has three bright windows.",
+                      "This large bright room has three windows.",
+                      "This bright large room has three windows.",
+                      "This room has three large bright windows.",
+                      "This room has three bright large windows."
+                    ]
                   },
                   {
                     "num": 4,
@@ -14987,7 +15118,10 @@ window.WRITING_UNITS = [
                       "light.",
                       "is"
                     ],
-                    "answer": "The hallway is dark without its light."
+                    "answer": "The hallway is dark without its light.",
+                    "acceptedAnswers": [
+                      "Without its light the hallway is dark."
+                    ]
                   }
                 ]
               }
@@ -15311,7 +15445,10 @@ window.WRITING_UNITS = [
                       "a",
                       "We"
                     ],
-                    "answer": "We have a two-storey house beside the park."
+                    "answer": "We have a two-storey house beside the park.",
+                    "acceptedAnswers": [
+                      "Beside the park we have a two-storey house."
+                    ]
                   },
                   {
                     "num": 3,
@@ -15325,7 +15462,12 @@ window.WRITING_UNITS = [
                       "in",
                       "a"
                     ],
-                    "answer": "The family rents a small villa in summer."
+                    "answer": "The family rents a small villa in summer.",
+                    "acceptedAnswers": [
+                      "The small family rents a villa in summer.",
+                      "In summer the family rents a small villa.",
+                      "In summer the small family rents a villa."
+                    ]
                   },
                   {
                     "num": 4,
@@ -15656,7 +15798,12 @@ window.WRITING_UNITS = [
                       "quiet",
                       "garden."
                     ],
-                    "answer": "The upstairs bedrooms face a quiet garden."
+                    "answer": "The upstairs bedrooms face a quiet garden.",
+                    "acceptedAnswers": [
+                      "The bedrooms upstairs face a quiet garden.",
+                      "The quiet upstairs bedrooms face a garden.",
+                      "The quiet bedrooms upstairs face a garden."
+                    ]
                   },
                   {
                     "num": 3,
@@ -15670,7 +15817,11 @@ window.WRITING_UNITS = [
                       "the",
                       "We"
                     ],
-                    "answer": "We have a downstairs kitchen by the hall."
+                    "answer": "We have a downstairs kitchen by the hall.",
+                    "acceptedAnswers": [
+                      "We have a kitchen downstairs by the hall.",
+                      "We have a kitchen by the hall downstairs."
+                    ]
                   },
                   {
                     "num": 4,
@@ -15683,7 +15834,10 @@ window.WRITING_UNITS = [
                       "room",
                       "a"
                     ],
-                    "answer": "Her room opens onto a small balcony."
+                    "answer": "Her room opens onto a small balcony.",
+                    "acceptedAnswers": [
+                      "Her small room opens onto a balcony."
+                    ]
                   }
                 ]
               }
@@ -16001,7 +16155,10 @@ window.WRITING_UNITS = [
                       "garden",
                       "is"
                     ],
-                    "answer": "There is a garden at the back."
+                    "answer": "There is a garden at the back.",
+                    "acceptedAnswers": [
+                      "At the back there is a garden."
+                    ]
                   },
                   {
                     "num": 3,
@@ -16016,7 +16173,10 @@ window.WRITING_UNITS = [
                       "The",
                       "hall."
                     ],
-                    "answer": "The bathroom is on the left of the hall."
+                    "answer": "The bathroom is on the left of the hall.",
+                    "acceptedAnswers": [
+                      "The hall is on the left of the bathroom."
+                    ]
                   },
                   {
                     "num": 4,
@@ -16031,7 +16191,10 @@ window.WRITING_UNITS = [
                       "the",
                       "The"
                     ],
-                    "answer": "The kitchen is on the right of the hall."
+                    "answer": "The kitchen is on the right of the hall.",
+                    "acceptedAnswers": [
+                      "The hall is on the right of the kitchen."
+                    ]
                   }
                 ]
               }
@@ -16262,7 +16425,11 @@ window.WRITING_UNITS = [
                       "a",
                       "kitchen"
                     ],
-                    "answer": "There is a kitchen beside the living room."
+                    "answer": "There is a kitchen beside the living room.",
+                    "acceptedAnswers": [
+                      "There is a living room beside the kitchen.",
+                      "Beside the living room there is a kitchen."
+                    ]
                   },
                   {
                     "num": 2,
@@ -16275,7 +16442,10 @@ window.WRITING_UNITS = [
                       "There",
                       "balcony."
                     ],
-                    "answer": "There are some plants on our balcony."
+                    "answer": "There are some plants on our balcony.",
+                    "acceptedAnswers": [
+                      "On our balcony there are some plants."
+                    ]
                   },
                   {
                     "num": 3,
@@ -16724,7 +16894,11 @@ window.WRITING_UNITS = [
                       "door.",
                       "is"
                     ],
-                    "answer": "There is a mirror beside the bedroom door."
+                    "answer": "There is a mirror beside the bedroom door.",
+                    "acceptedAnswers": [
+                      "There is a bedroom mirror beside the door.",
+                      "Beside the bedroom door there is a mirror."
+                    ]
                   },
                   {
                     "num": 3,
@@ -16751,7 +16925,10 @@ window.WRITING_UNITS = [
                       "return",
                       "to"
                     ],
-                    "answer": "Please return the books to the bookshelf."
+                    "answer": "Please return the books to the bookshelf.",
+                    "acceptedAnswers": [
+                      "Return the books to the bookshelf please."
+                    ]
                   }
                 ]
               },
@@ -16825,7 +17002,10 @@ window.WRITING_UNITS = [
                     "num": 3,
                     "before": "We use the  to boil water and fry eggs.",
                     "after": "",
-                    "answer": "cooker"
+                    "answer": "cooker",
+                    "acceptedAnswers": [
+                      "stove"
+                    ]
                   },
                   {
                     "num": 4,
@@ -17199,7 +17379,10 @@ window.WRITING_UNITS = [
                       "window.",
                       "tall"
                     ],
-                    "answer": "The curtain hangs beside the tall window."
+                    "answer": "The curtain hangs beside the tall window.",
+                    "acceptedAnswers": [
+                      "The tall curtain hangs beside the window."
+                    ]
                   },
                   {
                     "num": 2,
@@ -17212,7 +17395,10 @@ window.WRITING_UNITS = [
                       "a",
                       "each"
                     ],
-                    "answer": "There is a cushion on each chair."
+                    "answer": "There is a cushion on each chair.",
+                    "acceptedAnswers": [
+                      "On each chair there is a cushion."
+                    ]
                   },
                   {
                     "num": 3,
@@ -17226,7 +17412,10 @@ window.WRITING_UNITS = [
                       "the",
                       "under"
                     ],
-                    "answer": "A small rug lies under the coffee table."
+                    "answer": "A small rug lies under the coffee table.",
+                    "acceptedAnswers": [
+                      "A rug lies under the small coffee table."
+                    ]
                   },
                   {
                     "num": 4,
@@ -17687,7 +17876,10 @@ window.WRITING_UNITS = [
                       "the",
                       "beside"
                     ],
-                    "answer": "My book is beside the reading lamp."
+                    "answer": "My book is beside the reading lamp.",
+                    "acceptedAnswers": [
+                      "My reading book is beside the lamp."
+                    ]
                   },
                   {
                     "num": 2,
@@ -17726,7 +17918,10 @@ window.WRITING_UNITS = [
                       "cabinet.",
                       "is"
                     ],
-                    "answer": "The plant is next to the cabinet."
+                    "answer": "The plant is next to the cabinet.",
+                    "acceptedAnswers": [
+                      "The cabinet is next to the plant."
+                    ]
                   }
                 ]
               },
@@ -18130,7 +18325,11 @@ window.WRITING_UNITS = [
                       "clothes",
                       "We"
                     ],
-                    "answer": "We hang clothes in the wardrobe after school."
+                    "answer": "We hang clothes in the wardrobe after school.",
+                    "acceptedAnswers": [
+                      "We hang clothes after school in the wardrobe.",
+                      "After school we hang clothes in the wardrobe."
+                    ]
                   },
                   {
                     "num": 3,
@@ -18143,7 +18342,11 @@ window.WRITING_UNITS = [
                       "fridge",
                       "in"
                     ],
-                    "answer": "They keep food in the fridge downstairs."
+                    "answer": "They keep food in the fridge downstairs.",
+                    "acceptedAnswers": [
+                      "They keep food downstairs in the fridge.",
+                      "Downstairs they keep food in the fridge."
+                    ]
                   },
                   {
                     "num": 4,
@@ -18156,7 +18359,11 @@ window.WRITING_UNITS = [
                       "the",
                       "machine"
                     ],
-                    "answer": "Please load the washing machine after breakfast."
+                    "answer": "Please load the washing machine after breakfast.",
+                    "acceptedAnswers": [
+                      "Load the washing machine after breakfast please.",
+                      "After breakfast please load the washing machine."
+                    ]
                   }
                 ]
               }
@@ -18439,7 +18646,12 @@ window.WRITING_UNITS = [
                     "num": 4,
                     "before": "To turn on the reading light, .",
                     "after": "",
-                    "answer": "switch on the lamp"
+                    "answer": "switch on the lamp",
+                    "acceptedAnswers": [
+                      "switch the lamp on",
+                      "turn on the lamp",
+                      "turn the lamp on"
+                    ]
                   }
                 ]
               },
@@ -18462,7 +18674,12 @@ window.WRITING_UNITS = [
                       "We",
                       "switch"
                     ],
-                    "answer": "We switch on the air conditioner in summer."
+                    "answer": "We switch on the air conditioner in summer.",
+                    "acceptedAnswers": [
+                      "We switch the air conditioner on in summer.",
+                      "In summer we switch on the air conditioner.",
+                      "In summer we switch the air conditioner on."
+                    ]
                   },
                   {
                     "num": 2,
@@ -18475,7 +18692,10 @@ window.WRITING_UNITS = [
                       "living",
                       "room."
                     ],
-                    "answer": "They watch television in the living room."
+                    "answer": "They watch television in the living room.",
+                    "acceptedAnswers": [
+                      "In the living room they watch television."
+                    ]
                   },
                   {
                     "num": 3,
@@ -18504,7 +18724,10 @@ window.WRITING_UNITS = [
                       "the",
                       "our"
                     ],
-                    "answer": "We set the table before our guests arrive."
+                    "answer": "We set the table before our guests arrive.",
+                    "acceptedAnswers": [
+                      "Before our guests arrive we set the table."
+                    ]
                   }
                 ]
               }
@@ -18810,7 +19033,10 @@ window.WRITING_UNITS = [
                       "keys",
                       "sofa."
                     ],
-                    "answer": "Please look for your keys under the sofa."
+                    "answer": "Please look for your keys under the sofa.",
+                    "acceptedAnswers": [
+                      "Look for your keys under the sofa please."
+                    ]
                   },
                   {
                     "num": 2,
@@ -18839,7 +19065,10 @@ window.WRITING_UNITS = [
                       "You",
                       "box."
                     ],
-                    "answer": "You can put away your shoes in that box."
+                    "answer": "You can put away your shoes in that box.",
+                    "acceptedAnswers": [
+                      "You can put your shoes away in that box."
+                    ]
                   },
                   {
                     "num": 4,
@@ -18854,7 +19083,10 @@ window.WRITING_UNITS = [
                       "the",
                       "There"
                     ],
-                    "answer": "There is a pair of socks behind the door."
+                    "answer": "There is a pair of socks behind the door.",
+                    "acceptedAnswers": [
+                      "Behind the door there is a pair of socks."
+                    ]
                   }
                 ]
               }
@@ -19085,7 +19317,11 @@ window.WRITING_UNITS = [
                       "book",
                       "is"
                     ],
-                    "answer": "The small book is on the writing desk."
+                    "answer": "The small book is on the writing desk.",
+                    "acceptedAnswers": [
+                      "The book is on the small writing desk.",
+                      "The writing book is on the small desk."
+                    ]
                   },
                   {
                     "num": 2,
@@ -19099,7 +19335,10 @@ window.WRITING_UNITS = [
                       "My",
                       "armchair."
                     ],
-                    "answer": "My work bag is behind the blue armchair."
+                    "answer": "My work bag is behind the blue armchair.",
+                    "acceptedAnswers": [
+                      "My blue work bag is behind the armchair."
+                    ]
                   },
                   {
                     "num": 3,
@@ -19127,7 +19366,14 @@ window.WRITING_UNITS = [
                       "the",
                       "clock."
                     ],
-                    "answer": "The phone is between the lamp and the clock."
+                    "answer": "The phone is between the lamp and the clock.",
+                    "acceptedAnswers": [
+                      "The phone is between the clock and the lamp.",
+                      "The lamp is between the phone and the clock.",
+                      "The lamp is between the clock and the phone.",
+                      "The clock is between the phone and the lamp.",
+                      "The clock is between the lamp and the phone."
+                    ]
                   }
                 ]
               },

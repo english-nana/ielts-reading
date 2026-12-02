@@ -3266,7 +3266,7 @@ button, input, select, textarea {
   margin: 0 0 12px;
 }
 
-/* Writing Lesson Topbar Section Tabs */
+/* Writing Lesson Topbar Title */
 .wr-topbar-focus {
   flex-wrap: wrap;
   gap: 10px;
@@ -3289,73 +3289,6 @@ button, input, select, textarea {
   background: #BAE6FD;
   color: #0C4A6E;
   flex-shrink: 0;
-}
-
-.wr-section-tabs {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: 6px;
-}
-
-.wr-sec-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 11px;
-  border-radius: 8px;
-  border: 1.5px solid #D4D4D8;
-  background: #FFFFFF;
-  color: #52525B;
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.12s ease;
-  white-space: nowrap;
-}
-
-.wr-sec-tab:hover {
-  border-color: #18181B;
-  color: #18181B;
-  background: #FAF9F6;
-}
-
-.wr-sec-tab.active {
-  background: #18181B;
-  border-color: #18181B;
-  color: #FFFFFF;
-  box-shadow: 2px 2px 0px var(--accent-yellow-bright);
-}
-
-.wr-sec-num {
-  width: 18px;
-  height: 18px;
-  border-radius: 999px;
-  background: #F4F4F5;
-  color: #52525B;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.wr-sec-tab.active .wr-sec-num {
-  background: var(--accent-yellow-bright);
-  color: #18181B;
-}
-
-.wr-sec-tab.done:not(.active) {
-  border-color: #16A34A;
-  background: #F0FDF4;
-  color: #166534;
-}
-
-.wr-sec-tab.done:not(.active) .wr-sec-num {
-  background: #16A34A;
-  color: #FFFFFF;
 }
 
 /* Pane Header Bar & Part Selector */
@@ -4099,22 +4032,71 @@ button, input, select, textarea {
   color: #18181B;
 }
 
+.wr-match-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: #18181B;
+}
+
+.wr-match-select-wrap.unselected {
+  color: #71717A;
+}
+
+.wr-match-select-wrap.correct {
+  color: #15803D;
+}
+
+.wr-match-select-wrap.wrong {
+  color: #B91C1C;
+}
+
 .wr-match-select {
-  height: 32px;
-  min-width: 68px;
-  padding: 0 8px;
-  border-radius: 6px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  height: 34px;
+  min-width: 80px;
+  padding: 0 28px;
+  border-radius: 8px;
   border: 1.5px solid #18181B;
   background: #FFFFFF;
+  color: #18181B;
   font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-align: center;
+  text-align-last: center;
+  line-height: normal;
   cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.wr-match-select option {
+  text-align: center;
+}
+
+.wr-match-select:hover {
+  border-color: #18181B;
+  background: #FAF9F6;
+}
+
+.wr-match-select:focus {
+  outline: none;
+  border-color: #18181B;
+  box-shadow: 2px 2px 0px #18181B;
 }
 
 .wr-match-select.unselected {
   border-color: #D4D4D8;
   color: #71717A;
+}
+
+.wr-match-select.unselected:hover,
+.wr-match-select.unselected:focus {
+  border-color: #71717A;
+  color: #18181B;
 }
 
 .wr-match-select.correct {
@@ -4127,6 +4109,22 @@ button, input, select, textarea {
   border-color: #DC2626;
   background: #FEF2F2;
   color: #B91C1C;
+}
+
+.wr-match-select-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: currentColor;
+  opacity: 0.78;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.wr-match-select-wrap:hover .wr-match-select-arrow,
+.wr-match-select-wrap:focus-within .wr-match-select-arrow {
+  opacity: 1;
 }
 
 .wr-inline-fb {
@@ -5419,16 +5417,6 @@ button, input, select, textarea {
   }
   .topbar-vocab-label-full {
     display: none;
-  }
-  .wr-topbar-title-wrap .header-topic-name {
-    display: none;
-  }
-  .wr-section-tabs {
-    margin-left: 0;
-  }
-  .wr-sec-tab {
-    padding: 0 8px;
-    font-size: 11.5px;
   }
   .wr-fill-row {
     flex-wrap: wrap;

@@ -69,8 +69,26 @@
     return String(text || "")
       .trim()
       .toLowerCase()
+      .replace(/[’‘`]/g, "'")
       .replace(/[.,!?]+/g, "")
       .replace(/\s+/g, " ");
+  }
+
+  function isWritingItemCorrect(userVal, item, useSentenceNorm) {
+    if (!item) return false;
+    const norm = useSentenceNorm
+      ? normalizeWritingSentence
+      : text =>
+          String(text || "")
+            .trim()
+            .toLowerCase()
+            .replace(/[’‘`]/g, "'")
+            .replace(/[.,!?]+$/g, "")
+            .replace(/\s+/g, " ");
+    const cleanedUser = norm(userVal);
+    if (!cleanedUser) return false;
+    const acceptedList = [item.answer].concat(Array.isArray(item.acceptedAnswers) ? item.acceptedAnswers : []);
+    return acceptedList.some(ans => norm(ans) === cleanedUser);
   }
 
   function speakEnglishText(rawText, rate, accent) {
@@ -2267,22 +2285,6 @@
             <span class="wr-topbar-unit-tag">Unit ${escapeHtml(wrUnit.number)}</span>
             <h1 class="header-topic-name">${escapeHtml(wrUnit.titleEn)}</h1>
           </div>
-          <nav class="wr-section-tabs" aria-label="Các phần bài học Writing">
-            ${WRITING_SECTIONS.map(sec => {
-              const isAct = state.currentWritingSection === sec.key;
-              const isDone = wrProg && wrProg.completedSections.includes(sec.key);
-              return `
-                <button
-                  type="button"
-                  class="wr-sec-tab ${isAct ? "active" : ""} ${isDone ? "done" : ""}"
-                  data-wr-section="${sec.key}"
-                >
-                  <span class="wr-sec-num">${isDone ? "✓" : sec.num}</span>
-                  <span>${escapeHtml(sec.label)}</span>
-                </button>
-              `;
-            }).join("")}
-          </nav>
         </div>
       `;
     }
@@ -3064,10 +3066,13 @@
               <div class="wr-item-row">
                 <span class="wr-item-idx ${val !== "" ? "filled" : ""}">${item.num}</span>
                 <span class="wr-item-text">${escapeHtml(item.prompt)}</span>
-                <select class="wr-match-select ${statusCls}" data-wr-select="${escapeHtml(ansKey)}" data-wr-parent="${escapeHtml(exKey)}">
-                  <option value="" ${val === "" ? "selected" : ""}>${item.num}</option>
-                  ${(ex.options || []).map(o => `<option value="${escapeHtml(o.key)}" ${val === o.key ? "selected" : ""}>${escapeHtml(o.key)}</option>`).join("")}
-                </select>
+                <span class="wr-match-select-wrap ${statusCls}">
+                  <select class="wr-match-select ${statusCls}" data-wr-select="${escapeHtml(ansKey)}" data-wr-parent="${escapeHtml(exKey)}">
+                    <option value="" ${val === "" ? "selected" : ""}>${item.num}</option>
+                    ${(ex.options || []).map(o => `<option value="${escapeHtml(o.key)}" ${val === o.key ? "selected" : ""}>${escapeHtml(o.key)}</option>`).join("")}
+                  </select>
+                  <svg class="wr-match-select-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
                 ${isChecked ? `<span class="wr-inline-fb ${isCorrect ? "ok" : "err"}">${isCorrect ? "✓ Đúng" : `✗ Đáp án: ${escapeHtml(item.answer)}`}</span>` : ""}
               </div>
             `;
@@ -3154,7 +3159,7 @@
           .map(item => {
             const ansKey = `${exKey}_${item.num}`;
             const val = prog.exerciseAnswers[ansKey] || "";
-            const isCorrect = val.trim().toLowerCase() === String(item.answer || "").trim().toLowerCase();
+            const isCorrect = isWritingItemCorrect(val, item, false);
             const statusCls = isChecked ? (isCorrect ? "correct" : "wrong") : "";
             return `
               <div class="wr-item-row wr-fill-row">
@@ -3187,7 +3192,7 @@
           .map(item => {
             const ansKey = `${exKey}_${item.num}`;
             const val = prog.exerciseAnswers[ansKey] || "";
-            const isCorrect = normalizeWritingSentence(val) === normalizeWritingSentence(item.answer);
+            const isCorrect = isWritingItemCorrect(val, item, true);
             const statusCls = isChecked ? (isCorrect ? "correct" : "wrong") : "";
             return `
               <div class="wr-item-row" style="align-items:flex-start;">
@@ -3220,7 +3225,7 @@
         const ansKey = `${exKey}_${item.num}`;
         const chosenIndices = Array.isArray(prog.exerciseAnswers[ansKey]) ? prog.exerciseAnswers[ansKey] : [];
         const builtSentence = chosenIndices.map(idx => item.tiles[idx]).join(" ");
-        const isCorrect = normalizeWritingSentence(builtSentence) === normalizeWritingSentence(item.answer);
+        const isCorrect = isWritingItemCorrect(builtSentence, item, true);
         const statusCls = isChecked ? (isCorrect ? "correct" : "wrong") : "";
         const isActiveRow = state.activeReorderKey === ansKey;
         const remainingCount = item.tiles.length - chosenIndices.length;
