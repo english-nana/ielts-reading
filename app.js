@@ -2818,15 +2818,6 @@
               <p class="wr-dialogue-en">${escapeHtml(ex.en)}</p>
               <p class="wr-dialogue-vi">${escapeHtml(ex.vi)}</p>
             </div>
-            <button
-              type="button"
-              class="wr-speak-btn"
-              data-speak-word="${escapeHtml(ex.en)}"
-              data-speak-accent="US"
-              title="Nghe câu mẫu"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-            </button>
           </li>
         `
           )
@@ -2864,8 +2855,6 @@
                   }
                 </div>
                 <div class="wr-vocab-actions">
-                  <button type="button" class="wr-voice-btn" data-speak-word="${escapeHtml(w.word)}" data-speak-accent="US" title="Giọng Mỹ (US)">🔊 US</button>
-                  <button type="button" class="wr-voice-btn" data-speak-word="${escapeHtml(w.word)}" data-speak-accent="UK" title="Giọng Anh (UK)">🔊 UK</button>
                   <button
                     type="button"
                     class="vocab-save-mini-btn ${isSaved ? "saved" : ""}"
@@ -3816,7 +3805,7 @@
               .join("")}
           </div>
 
-          <div style="font-size:13px;font-weight:800;margin-bottom:7px;">📊 Mẫu Bảng Từ Khoá (Keyword Table) — Bấm vào từ để nghe phát âm &amp; Lưu vào kho:</div>
+          <div style="font-size:13px;font-weight:800;margin-bottom:7px;">📊 Mẫu Bảng Từ Khoá (Keyword Table) — Lưu vào kho ôn tập:</div>
           ${renderKeywordTableHtml(THEORY.introKeywordExamples, "Phần 1 · Lý thuyết")}
         </section>
 
@@ -4103,14 +4092,10 @@
                 return `
                   <tr>
                     <td>
-                      <button type="button" class="vocab-word-click-btn" data-speak-word="${escapeHtml(row.q)}">
-                        <span>🔊</span><span>${escapeHtml(row.q)}</span>
-                      </button>
+                      <span style="font-weight:700;color:#18181B;">${escapeHtml(row.q)}</span>
                     </td>
                     <td>
-                      <button type="button" class="vocab-word-click-btn" data-speak-word="${escapeHtml(row.p)}" style="color:#15803D;">
-                        <span>🔊</span><span>${escapeHtml(row.p)}</span>
-                      </button>
+                      <span style="font-weight:700;color:#15803D;">${escapeHtml(row.p)}</span>
                       ${row.ipa ? `<span class="vocab-ipa-line">${escapeHtml(row.ipa)}</span>` : ""}
                     </td>
                     <td><strong>${escapeHtml(row.vi)}</strong></td>
@@ -4512,18 +4497,17 @@
             <!-- Support Vocabulary Strip (above passage) -->
             <div class="support-vocab-box">
               <div style="font-size:12.5px;font-weight:800;color:#92400E;">
-                📖 Từ vựng hỗ trợ trong bài (Bấm để nghe phát âm):
+                📖 Từ vựng hỗ trợ trong bài:
               </div>
               <div class="support-vocab-chips">
                 ${ex.supportVocab
                   .map(
                     v => `
-                    <button type="button" class="support-vocab-chip" data-speak-word="${escapeHtml(v.word)}">
-                      <span>🔊</span>
+                    <span class="support-vocab-chip">
                       <strong>${escapeHtml(v.word)}</strong>
                       <span style="color:#71717A;">=</span>
                       <span>${escapeHtml(v.meaning)}</span>
-                    </button>
+                    </span>
                   `
                   )
                   .join("")}
@@ -4623,9 +4607,6 @@
                   </button>
                 `
               }
-              <span style="font-size:12px;color:#52525B;font-weight:600;">
-                Đáp án &amp; bằng chứng mở ngay sau khi nộp
-              </span>
             </div>
 
             <!-- Full Answer Explanations -->
@@ -4634,7 +4615,7 @@
                 ? `
                 <section class="guide-section">
                   <div class="guide-section-header">
-                    <h2 class="guide-section-title">I. Giải thích Đáp án, Bẫy &amp; Bằng chứng</h2>
+                    <h2 class="guide-section-title">Giải thích Đáp án, Bẫy &amp; Bằng chứng</h2>
                   </div>
 
                   <div style="display:flex;flex-direction:column;gap:9px;">
@@ -4669,15 +4650,6 @@
               `
                 : ""
             }
-
-            <!-- Keyword Table for this passage -->
-            <section class="guide-section">
-              <div class="guide-section-header">
-                <h2 class="guide-section-title">II. Bảng Từ Khoá (Keyword Table) bài này</h2>
-                <span style="font-size:11.5px;color:#71717A;">Bấm để nghe · Lưu vào kho ôn tập</span>
-              </div>
-              ${renderKeywordTableHtml(ex.keywordTable, ex.title)}
-            </section>
           </div>
         </aside>
       </main>
@@ -4771,7 +4743,6 @@
               <div class="flashcard-stage" id="btn-flip-kwhub-card">
                 <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#71717A;">Từ khoá trong Câu hỏi (Bấm vào thẻ để lật đáp án)</div>
                 <div class="flashcard-front">“${escapeHtml(cardItem.q)}”</div>
-                <button type="button" class="top-pill-btn" style="height:30px;font-size:12px;margin-top:6px;" data-speak-word="${escapeHtml(cardItem.q)}">🔊 Nghe phát âm</button>
                 ${
                   state.kwHubCardFlipped
                     ? `
@@ -4940,7 +4911,7 @@
                   📚 Kho từ vựng &amp; Keyword Table của tôi (${allWords.length} mục)
                 </h2>
                 <p style="font-size:12.5px;color:#52525B;margin-top:2px;">
-                  Bấm vào từ để nghe phát âm hoặc chuyển sang chế độ Flashcard để ôn tập nhanh.
+                  Quản lý danh sách từ đã lưu hoặc chuyển sang chế độ Flashcard để ôn tập nhanh.
                 </p>
               </div>
               <button type="button" class="close-modal-btn" id="btn-close-vocab-modal">✕</button>
@@ -4985,7 +4956,6 @@
                     </div>
                     <div style="display:flex;justify-content:center;gap:10px;">
                       <button type="button" class="nb-back-btn" id="btn-fc-prev">← Trước</button>
-                      <button type="button" class="top-pill-btn" data-speak-word="${escapeHtml(fcItem.word.split("↔")[0])}">🔊 Nghe</button>
                       <button type="button" class="submit-take-btn" style="height:36px;" id="btn-fc-next">Tiếp →</button>
                     </div>
                   `
@@ -5008,7 +4978,7 @@
                     <table class="vocab-table">
                       <thead>
                         <tr>
-                          <th>Từ / Cặp từ (Bấm để nghe)</th>
+                          <th>Từ / Cặp từ</th>
                           <th>Nghĩa</th>
                           <th>Nguồn</th>
                           <th style="width:55px;">Xóa</th>
@@ -5020,9 +4990,7 @@
                             item => `
                             <tr>
                               <td>
-                                <button type="button" class="vocab-word-click-btn" data-speak-word="${escapeHtml(item.word.split("↔")[0])}">
-                                  <span>🔊</span><span>${escapeHtml(item.word)}</span>
-                                </button>
+                                <span style="font-weight:700;color:#18181B;">${escapeHtml(item.word)}</span>
                                 ${item.ipa ? `<span class="vocab-ipa-line">${escapeHtml(item.ipa)}</span>` : ""}
                               </td>
                               <td><strong>${escapeHtml(item.meaning)}</strong></td>
@@ -6151,8 +6119,7 @@
 
     const btnFlipKw = document.getElementById("btn-flip-kwhub-card");
     if (btnFlipKw) {
-      btnFlipKw.onclick = e => {
-        if (e.target.closest("[data-speak-word]")) return;
+      btnFlipKw.onclick = () => {
         state.kwHubCardFlipped = !state.kwHubCardFlipped;
         renderApp();
       };
@@ -6176,15 +6143,7 @@
       };
     }
 
-    // Universal TTS & Vocab Save Buttons
-    document.querySelectorAll("[data-speak-word]").forEach(el => {
-      el.onclick = e => {
-        e.stopPropagation();
-        const accent = el.getAttribute("data-speak-accent") || "US";
-        speakEnglishText(el.getAttribute("data-speak-word"), 0.9, accent);
-      };
-    });
-
+    // Vocab Save Buttons
     document.querySelectorAll("[data-toggle-save-vocab]").forEach(btn => {
       btn.onclick = e => {
         e.stopPropagation();

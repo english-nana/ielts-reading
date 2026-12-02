@@ -380,7 +380,7 @@ window.READING_GUIDES = {
       }
     ],
     workedExample: {
-      title: "Ví dụ minh hoạ (Practice 4): THE LIBRARY OF CONGRESS — Bẫy từ vựng trùng lặp",
+      title: "Ví dụ minh hoạ: The Library of Congress",
       passageHtml: `The world's largest collection of maps resides in the basement of the <span class="wk-hl-name">Library of Congress</span> in Washington, D.C. The collection, consisting of up to 4.6 million map sheets and 63,000 atlases, includes magnificent bound <span class="wk-hl-kw">collections</span> of elaborate maps – the pride of the golden age of <span class="wk-hl-kw">Dutch</span> cartography. In the <span class="wk-hl-kw">reading room</span>, scholars, wearing thin cotton gloves to protect the <span class="wk-hl-kw">fragile</span> sheets, examine <span class="wk-hl-kw">ancient maps</span> with magnifying glasses. Across the room people sit at their <span class="wk-hl-kw">computer</span> screens, studying the latest maps. With their prodigious memories, computers are able to store data about people, places and environments – the stuff of maps – and almost instantly <span class="wk-hl-ans">information is displayed on the screen in the desired geographic context, and at the click of a button, a print-out of the map appears</span>.`,
       items: [
         {
