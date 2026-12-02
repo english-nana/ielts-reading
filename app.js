@@ -161,7 +161,7 @@
         : [
             {
               id: "welcome-1",
-              title: "Chào mừng tới IELTS Reading & Writing!",
+              title: "Chào mừng tới Basic IELTS Reading & Writing!",
               sub: "Chọn kỹ năng Reading hoặc Writing để bắt đầu luyện tập ngay.",
               time: formatDateTime(new Date().toISOString()),
               read: false,
@@ -2074,6 +2074,10 @@
     const writingDone = getCompletedWritingUnitsCount();
     const writingTotal = WRITING_UNITS.length;
     const essaysCount = getSubmittedWritingEssaysList().length;
+    const vocabCount = Array.isArray(stu.savedVocab) ? stu.savedVocab.length : 0;
+    const totalDone = readingDone + writingDone;
+    const totalAll = readingTotal + writingTotal;
+    const pct = totalAll > 0 ? Math.min(100, Math.round((totalDone / totalAll) * 100)) : 0;
 
     const readingParts = [
       { id: "gap-filling", code: "D1", label: "Gap-filling", list: getExercisesByPart("gap-filling") },
@@ -2091,7 +2095,7 @@
 
       <aside class="ej-sidebar" id="ej-sidebar" aria-label="Điều hướng khóa học">
         <div class="ej-sidebar-header">
-          <button type="button" class="ej-sb-logo-btn" data-sb-nav="home" title="Về trang chủ">
+          <button type="button" class="ej-sb-logo-btn" data-sb-nav="home" title="Về trang Tổng quan 2 kỹ năng">
             <span class="ej-sb-logo-badge">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
@@ -2099,8 +2103,8 @@
               </svg>
             </span>
             <div class="ej-sb-logo-text">
-              <span class="ej-sb-logo-main">Reading &amp; Writing</span>
-              <span class="ej-sb-logo-sub">Luyện Kỹ Năng IELTS</span>
+              <span class="ej-sb-logo-main">Basic IELTS Reading &amp; Writing</span>
+              <span class="ej-sb-logo-sub">IELTS with Mr. Tung</span>
             </div>
           </button>
         </div>
@@ -2111,35 +2115,51 @@
               type="button"
               class="ej-sb-item ${state.view === "home" ? "active" : ""}"
               data-sb-nav="home"
+              title="Tổng quan 2 kỹ năng (Reading & Writing)"
             >
               <span class="ej-sb-ico">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
               </span>
-              <span class="ej-sb-label">Trang chủ (2 kỹ năng)</span>
-            </button>
-
-            <button
-              type="button"
-              class="ej-sb-item ${state.view === "keyword-hub" ? "active" : ""}"
-              data-sb-nav="keyword-hub"
-            >
-              <span class="ej-sb-ico">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-              </span>
-              <span class="ej-sb-label">Bảng Keyword Table</span>
-              <span class="ej-sb-count">${MASTER_KEYWORDS.length}</span>
+              <span class="ej-sb-label">Tổng quan 2 kỹ năng</span>
             </button>
 
             <button
               type="button"
               class="ej-sb-item ${state.view === "my-submissions" ? "active" : ""}"
               data-sb-nav="my-submissions"
+              title="Lịch sử bài làm & Bài sửa"
             >
               <span class="ej-sb-ico">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
               </span>
               <span class="ej-sb-label">Lịch sử bài làm</span>
               ${readingDone + essaysCount > 0 ? `<span class="ej-sb-count">${readingDone + essaysCount}</span>` : ""}
+            </button>
+
+            <button
+              type="button"
+              class="ej-sb-item"
+              data-open-vocab-bank="1"
+              title="Kho từ vựng đã lưu của bạn"
+            >
+              <span class="ej-sb-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span class="ej-sb-label">Kho từ vựng</span>
+              <span class="ej-sb-count">${vocabCount}</span>
+            </button>
+
+            <button
+              type="button"
+              class="ej-sb-item ${state.view === "keyword-hub" ? "active" : ""}"
+              data-sb-nav="keyword-hub"
+              title="Bảng Keyword Table (Từ đồng nghĩa Reading)"
+            >
+              <span class="ej-sb-ico">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </span>
+              <span class="ej-sb-label">Bảng Keyword Table</span>
+              <span class="ej-sb-count">${MASTER_KEYWORDS.length}</span>
             </button>
           </div>
 
@@ -2150,7 +2170,7 @@
                 type="button"
                 class="ej-sb-item vs-sb-head-btn ${isReadingActive ? "active" : ""}"
                 data-sb-nav="reading-hub"
-                title="Kỹ năng Reading (4 dạng bài)"
+                title="Reading (${readingDone}/${readingTotal})"
               >
                 <span class="vs-sb-task-pill">R</span>
                 <span class="ej-sb-label">Reading (${readingDone}/${readingTotal})</span>
@@ -2160,28 +2180,37 @@
                 class="vs-sb-acc-toggle"
                 id="btn-sb-reading-acc"
                 aria-expanded="${state.sbReadingCollapsed ? "false" : "true"}"
+                title="Đóng / Mở danh sách Reading"
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
             </div>
 
             <div class="vs-sb-card-list">
+              <div class="vs-sb-subdivider">READING · 4 DẠNG BÀI TRỌNG TÂM</div>
               ${readingParts
                 .map(part => {
                   const done = part.list.filter(e => stu.exercises[e.id] && stu.exercises[e.id].submitted).length;
+                  const isDone = done === part.list.length && part.list.length > 0;
                   const isAct =
                     (state.view === "part-topics" && state.selectedPart === part.id) ||
                     (state.view === "practice" && getCurrentExercise().part === part.id);
                   return `
                     <button
                       type="button"
-                      class="vs-sb-lesson-btn ${done === part.list.length && part.list.length > 0 ? "submitted" : ""} ${isAct ? "active" : ""}"
+                      class="vs-sb-lesson-btn ${isDone ? "submitted" : ""} ${isAct ? "active" : ""}"
                       data-open-part="${part.id}"
                       title="${escapeHtml(part.code + ": " + part.label)}"
                     >
                       <span class="vs-sb-num">${escapeHtml(part.code)}</span>
                       <span class="vs-sb-topic-text">${escapeHtml(part.label)}</span>
-                      <span class="vs-sb-mini-prog">${done}/${part.list.length}${done === part.list.length && part.list.length > 0 ? " ✓" : ""}</span>
+                      ${
+                        isDone
+                          ? `<span class="vs-sb-mini-prog">✓</span>`
+                          : done > 0
+                            ? `<span class="vs-sb-mini-prog">${done}/${part.list.length}</span>`
+                            : ""
+                      }
                     </button>
                   `;
                 })
@@ -2196,7 +2225,7 @@
                 type="button"
                 class="ej-sb-item vs-sb-head-btn ${isWritingActive ? "active" : ""}"
                 data-sb-nav="writing-hub"
-                title="Kỹ năng Writing (10 bài học)"
+                title="Writing (${writingDone}/${writingTotal})"
               >
                 <span class="vs-sb-task-pill wr-pill">W</span>
                 <span class="ej-sb-label">Writing (${writingDone}/${writingTotal})</span>
@@ -2206,12 +2235,14 @@
                 class="vs-sb-acc-toggle"
                 id="btn-sb-writing-acc"
                 aria-expanded="${state.sbWritingCollapsed ? "false" : "true"}"
+                title="Đóng / Mở danh sách Writing"
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
             </div>
 
             <div class="vs-sb-card-list">
+              <div class="vs-sb-subdivider">WRITING · ${writingTotal} CHỦ ĐỀ CƠ BẢN</div>
               ${WRITING_UNITS.map(u => {
                 const secDone = getWritingUnitDoneSectionsCount(u.id);
                 const isDone = secDone >= 3;
@@ -2221,11 +2252,17 @@
                     type="button"
                     class="vs-sb-lesson-btn ${isDone ? "submitted" : ""} ${isAct ? "active" : ""}"
                     data-open-writing-unit="${escapeHtml(u.id)}"
-                    title="Unit ${escapeHtml(u.number)}: ${escapeHtml(u.titleEn)}"
+                    title="Unit ${escapeHtml(u.number)}: ${escapeHtml(u.titleEn)} (${escapeHtml(u.titleVi)})"
                   >
                     <span class="vs-sb-num">${escapeHtml(u.number)}</span>
                     <span class="vs-sb-topic-text">${escapeHtml(u.titleEn)}</span>
-                    ${secDone > 0 ? `<span class="vs-sb-mini-prog">${secDone}/3${isDone ? " ✓" : ""}</span>` : ""}
+                    ${
+                      isDone
+                        ? `<span class="vs-sb-mini-prog">✓</span>`
+                        : secDone > 0
+                          ? `<span class="vs-sb-mini-prog">${secDone}/3</span>`
+                          : ""
+                    }
                   </button>
                 `;
               }).join("")}
@@ -2234,7 +2271,22 @@
         </nav>
 
         <div class="vs-sb-footer">
-          <button type="button" class="vs-sb-collapse-footer-btn" id="ej-sidebar-collapse-btn">
+          <div class="vs-sb-progress-card">
+            <div class="vs-sb-progress-top">
+              <span>Tiến độ hoàn thành</span>
+              <strong>${totalDone}/${totalAll}</strong>
+            </div>
+            <div class="vs-sb-progress-track">
+              <div class="vs-sb-progress-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="vs-sb-collapse-footer-btn"
+            id="ej-sidebar-collapse-btn"
+            title="Thu gọn / Mở rộng thanh điều hướng"
+          >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
             <span class="ej-sb-label">Thu gọn menu</span>
           </button>
@@ -2464,7 +2516,7 @@
       <main class="home-container">
         <div class="home-header-block">
           <div>
-            <div class="home-eyebrow">LUYỆN KỸ NĂNG TIẾNG ANH · READING &amp; WRITING</div>
+            <div class="home-eyebrow">BASIC IELTS READING &amp; WRITING · IELTS WITH MR. TUNG</div>
             <h1 class="home-h1">CHỌN KỸ NĂNG LUYỆN TẬP</h1>
           </div>
         </div>
@@ -4971,11 +5023,11 @@
       <div class="auth-wrapper">
         <div class="auth-card-box">
           <div style="margin-bottom:10px;">
-            <span class="auth-badge-tag">IELTS READING &amp; WRITING · ĐĂNG NHẬP</span>
+            <span class="auth-badge-tag">IELTS WITH MR. TUNG · ĐĂNG NHẬP</span>
           </div>
 
           <h1 style="font-size:22px;font-weight:900;color:#18181B;margin-bottom:6px;">
-            ${isReg ? "Tạo tài khoản mới" : "Đăng nhập luyện Reading &amp; Writing"}
+            ${isReg ? "Tạo tài khoản mới" : "Basic IELTS Reading &amp; Writing"}
           </h1>
           <p style="font-size:13.2px;color:#52525B;line-height:1.5;margin-bottom:16px;">
             ${isReg
@@ -5500,14 +5552,17 @@
       };
     }
 
+    const openVocabBankModal = () => {
+      state.vocabModalOpen = true;
+      state.accountMenuOpen = false;
+      state.mobileSidebarOpen = false;
+      renderApp();
+    };
     const btnOpenVocab = document.getElementById("btn-open-vocab-bank");
-    if (btnOpenVocab) {
-      btnOpenVocab.onclick = () => {
-        state.vocabModalOpen = true;
-        state.accountMenuOpen = false;
-        renderApp();
-      };
-    }
+    if (btnOpenVocab) btnOpenVocab.onclick = openVocabBankModal;
+    document.querySelectorAll("[data-open-vocab-bank]").forEach(btn => {
+      btn.onclick = openVocabBankModal;
+    });
 
     const btnLogout = document.getElementById("btn-logout-account");
     if (btnLogout) {
