@@ -3990,20 +3990,49 @@
                 🔍 ${escapeHtml(guide.workedExample.title)}
               </div>
               <div class="worked-passage">${guide.workedExample.passageHtml}</div>
-              <div style="display:flex;flex-direction:column;gap:7px;">
+              <div class="worked-q-list">
                 ${guide.workedExample.items
-                  .map(
-                    it => `
-                    <div style="font-size:13px;line-height:1.55;padding:7px 10px;background:#FAF9F6;border:1px solid #E4E4E7;border-radius:6px;">
-                      <strong>${it.num}.</strong> ${escapeHtml(it.question)}
+                  .map(it => {
+                    const hasOpts = Array.isArray(it.options) && it.options.length > 0;
+                    return `
+                    <div class="worked-q-item">
+                      <div class="worked-q-head">
+                        <span class="worked-q-num">${it.num}</span>
+                        <div class="worked-q-prompt">${escapeHtml(it.question)}</div>
+                      </div>
+                      ${
+                        hasOpts
+                          ? `
+                        <div class="worked-q-options">
+                          ${it.options
+                            .map(opt => {
+                              const isCorrectOpt = state.workedExampleShowAnswers && it.correctKey === opt.key;
+                              return `
+                                <div class="worked-q-opt ${isCorrectOpt ? "is-correct" : ""}">
+                                  <span class="worked-q-opt-key">${escapeHtml(opt.key)}</span>
+                                  <span class="worked-q-opt-text">${escapeHtml(opt.text)}</span>
+                                  ${isCorrectOpt ? `<span class="worked-q-opt-tick">✓</span>` : ""}
+                                </div>
+                              `;
+                            })
+                            .join("")}
+                        </div>
+                      `
+                          : ""
+                      }
                       ${
                         state.workedExampleShowAnswers
-                          ? `<div style="margin-top:4px;color:#15803D;"><strong>→ Đáp án: ${escapeHtml(it.answer)}</strong> <span style="color:#3F3F46;">(${escapeHtml(it.why)})</span></div>`
+                          ? `
+                        <div class="worked-q-answer">
+                          <span class="worked-q-ans-label">→ Đáp án: ${escapeHtml(it.answer)}</span>
+                          <span class="worked-q-ans-why">${escapeHtml(it.why)}</span>
+                        </div>
+                      `
                           : ""
                       }
                     </div>
-                  `
-                  )
+                  `;
+                  })
                   .join("")}
               </div>
             </div>

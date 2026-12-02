@@ -385,7 +385,14 @@ window.READING_GUIDES = {
       items: [
         {
           num: 1,
-          question: "The Library of Congress offers an opportunity to ___________ | A) borrow from their collection of Dutch maps | B) learn how to restore ancient and fragile maps | C) enjoy the atmosphere of the reading room | D) create individual computer maps to order",
+          question: "The Library of Congress offers an opportunity to ___________.",
+          options: [
+            { key: "A", text: "borrow from their collection of Dutch maps" },
+            { key: "B", text: "learn how to restore ancient and fragile maps" },
+            { key: "C", text: "enjoy the atmosphere of the reading room" },
+            { key: "D", text: "create individual computer maps to order" }
+          ],
+          correctKey: "D",
           answer: "D (create individual computer maps to order)",
           why: "Cả 4 phương án đều có từ xuất hiện trong bài, nhưng bài KHÔNG nhắc đến việc mượn bản đồ (A), học phục chế (B) hay tận hưởng không khí phòng đọc (C). Chỉ có D khớp với 'displayed on the screen in the desired geographic context, and at the click of a button, a print-out of the map appears'."
         }
