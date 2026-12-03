@@ -98,6 +98,151 @@ TRẢ VỀ DUY NHẤT MỘT JSON HỢP LỆ (không thêm markdown hay văn bả
 }`;
 }
 
+function buildTask1FoundationPrompt(params: {
+  lessonTitle: string;
+  promptText: string;
+  content: string;
+}) {
+  return `Bạn là giáo viên luyện thi IELTS Writing Task 1 tận tâm, đang dạy học viên trình độ nền tảng hướng tới mục tiêu Band 6.5 (Chặng 1 — Luyện kỹ năng viết đoạn ngắn: Intro / Overview / Xu hướng / So sánh).
+
+THÔNG TIN BÀI LÀM:
+- Bài học: ${params.lessonTitle}
+- Yêu cầu đề bài:
+"""
+${params.promptText || "(Không có mô tả đề bài)"}
+"""
+
+BÀI VIẾT CỦA HỌC VIÊN:
+"""
+${params.content}
+"""
+
+NGUYÊN TẮC SỬA BÀI (CHẶNG 1 NỀN TẢNG TASK 1 — CHƯA CHẤM BAND ĐIỂM):
+1. KHÔNG ghi điểm Band số. Tập trung sửa lỗi chính xác và hướng dẫn học viên viết đúng chuẩn IELTS Task 1 (mục tiêu Band 6.5).
+2. Kiểm tra kỹ các lỗi trọng tâm của Task 1:
+   - Paraphrase (có chép nguyên đề không, có bỏ chữ "below" không, chia động từ shows/illustrates đúng chưa).
+   - Overview (có mở đầu "Overall," không, có lỡ ghi số liệu cụ thể hoặc tự suy diễn nguyên nhân ngoài biểu đồ không).
+   - Ngôn ngữ Xu hướng & So sánh (sai giới từ at/to/by/from/of, sai tính từ/trạng từ, dùng sai thì quá khứ đơn, dùng động từ tăng/giảm cho biểu đồ tĩnh 1 năm).
+   - Ngữ pháp, chính tả, dấu câu cơ bản.
+3. Trích nguyên văn (verbatim) "original" từ bài học viên (2–12 từ) cho từng lỗi trong "corrections".
+4. Trong "idea_additions": nêu 1–2 gợi ý ngắn gọn bằng tiếng Anh chuẩn Band 6.5 để học viên nâng cấp câu cho tự nhiên hơn.
+5. "revised_version": viết lại đoạn văn sạch đẹp ở mức Band 6.5–7.0 dựa trên ý gốc của học viên.
+6. TUYỆT ĐỐI KHÔNG nhắc đến AI hay hệ thống tự động; viết tự nhiên như giáo viên trực tiếp chấm bài.
+
+TRẢ VỀ DUY NHẤT MỘT JSON HỢP LỆ theo cấu trúc:
+{
+  "overall_comment": "2-3 câu nhận xét tổng quan khích lệ bằng tiếng Việt (KHÔNG ghi điểm Band): khen điểm đã áp dụng đúng công thức, nêu 1-2 điểm cần cải thiện.",
+  "criteria": {
+    "task_fulfillment": "Nhận xét về độ chính xác so với yêu cầu bài tập Task 1",
+    "vocabulary": "Nhận xét về cách paraphrase và dùng từ vựng xu hướng / so sánh",
+    "grammar": "Nhận xét về thì động từ, giới từ số liệu và cấu trúc câu"
+  },
+  "corrections": [
+    {
+      "id": 1,
+      "original": "trích nguyên văn từ bài học viên",
+      "corrected": "cách sửa chuẩn Task 1 Band 6.5",
+      "category": "Ngữ pháp",
+      "explanation_vi": "Giải thích ngắn gọn bằng tiếng Việt tại sao sai và mẹo nhớ"
+    }
+  ],
+  "idea_additions": [
+    {
+      "where_vi": "Vị trí nên nâng cấp",
+      "issue_vi": "Điểm còn yếu hoặc có thể viết hay hơn chuẩn Band 6.5",
+      "suggested_sentences_en": "1-2 câu tiếng Anh mẫu ở mức Band 6.5",
+      "meaning_vi": "Nghĩa tiếng Việt của câu gợi ý"
+    }
+  ],
+  "revised_version": "Phiên bản đã sửa hoàn chỉnh mức Band 6.5–7.0"
+}`;
+}
+
+function buildTask1FullEssayPrompt(params: {
+  lessonTitle: string;
+  promptText: string;
+  content: string;
+}) {
+  return `Bạn là giám khảo và giáo viên luyện thi IELTS Writing Task 1 giàu kinh nghiệm, chấm bài chi tiết và dễ hiểu cho học viên Việt Nam mục tiêu Band 6.5.
+
+THÔNG TIN BÀI LÀM:
+- Dạng bài: ${params.lessonTitle}
+- Đề bài:
+"""
+${params.promptText || "(Không có mô tả đề bài)"}
+"""
+
+BÀI VIẾT CỦA HỌC VIÊN:
+"""
+${params.content}
+"""
+
+NGUYÊN TẮC CHẤM & SỬA BÀI IELTS WRITING TASK 1 (MỤC TIÊU BAND 6.5):
+1. Đánh giá công tâm, khách quan theo đúng 4 tiêu chí IELTS Academic Writing Task 1 (thang 0.5 từ 4.0 đến 9.0):
+   - Task Achievement (TA): có đủ 150+ từ không, có Overview rõ ràng không ghi số liệu không, có chọn lọc số liệu chính xác & so sánh không, có bị suy diễn ý kiến cá nhân không.
+   - Coherence & Cohesion (CC): chia 4 đoạn rõ ràng (Intro / Overview / Body 1 / Body 2), cách gom nhóm logic, từ nối tự nhiên.
+   - Lexical Resource (LR): paraphrase đề bài, từ vựng mô tả xu hướng/so sánh/quy trình/bản đồ chính xác, tránh lặp từ.
+   - Grammatical Range & Accuracy (GRA): đúng thì động từ, đúng thể bị động (với Process/Map), giới từ số liệu (at/to/by/from/of), kết hợp câu đơn & câu phức.
+2. Trong "corrections": trích CHÍNH XÁC từng ký tự (verbatim) từ bài học viên cho trường "original" (2–12 từ), sửa chuẩn ở mức Band 6.5–7.0, giải thích tiếng Việt ngắn gọn, rõ ràng.
+3. Trong "idea_additions": chỉ ra tối đa 2–3 điểm nâng cấp thực tế nhất giúp học viên kéo bài lên Band 6.5–7.0 (VD: bổ sung Overview, gộp số liệu bằng 'respectively', thêm so sánh nổi bật).
+4. "revised_version": viết lại toàn bộ bài hoàn chỉnh ở mức Band 6.5–7.0 (giữ ý gốc của học viên, chia rõ 4 đoạn bằng "\\n\\n").
+5. TUYỆT ĐỐI KHÔNG nhắc đến AI hay hệ thống chấm tự động; viết như giáo viên trực tiếp sửa bài.
+
+TRẢ VỀ DUY NHẤT MỘT JSON HỢP LỆ theo đúng cấu trúc:
+{
+  "band_scores": {
+    "overall": 6.0,
+    "task_achievement": 6.0,
+    "coherence_cohesion": 6.0,
+    "lexical_resource": 6.0,
+    "grammatical_range": 6.0
+  },
+  "overall_comment": "2-3 câu nhận xét tổng quan bằng tiếng Việt: khen điểm mạnh, nêu rõ bài đang ở khoảng band nào và cần sửa 1-2 điều gì để đạt vững Band 6.5.",
+  "criteria": {
+    "task_achievement": "Nhận xét cụ thể về Intro, Overview, độ chính xác số liệu & so sánh",
+    "coherence_cohesion": "Nhận xét về bố cục 4 đoạn, cách nhóm ý và từ nối",
+    "lexical_resource": "Nhận xét về paraphrase, từ vựng Task 1 và lỗi dùng từ/chính tả",
+    "grammatical_range": "Nhận xét về thì, bị động, giới từ số liệu và độ đa dạng cấu trúc câu"
+  },
+  "corrections": [
+    {
+      "id": 1,
+      "original": "trích nguyên văn từ bài học viên",
+      "corrected": "cách sửa chuẩn Band 6.5–7.0",
+      "category": "Ngữ pháp",
+      "explanation_vi": "Giải thích rõ ràng tại sao sai và cách sửa"
+    }
+  ],
+  "idea_additions": [
+    {
+      "where_vi": "Vị trí cần nâng cấp (VD: Đoạn Overview / Body 1)",
+      "issue_vi": "Lý do điểm chưa lên 6.5 ở phần này",
+      "suggested_sentences_en": "1-2 câu tiếng Anh chuẩn Band 6.5–7.0 để áp dụng ngay",
+      "meaning_vi": "Nghĩa tiếng Việt của câu gợi ý"
+    }
+  ],
+  "revised_version": "Toàn bộ bài viết hoàn chỉnh mức Band 6.5–7.0 (4 đoạn ngăn bởi \\n\\n)"
+}`;
+}
+
+function buildWritingPromptByLesson(params: {
+  lessonId: string;
+  lessonTitle: string;
+  promptText: string;
+  content: string;
+}) {
+  const id = String(params.lessonId || "").trim();
+  const match = id.match(/^wr-t1-(\d+)$/);
+  if (match) {
+    const num = parseInt(match[1], 10);
+    if (num >= 5) {
+      return buildTask1FullEssayPrompt(params);
+    }
+    return buildTask1FoundationPrompt(params);
+  }
+  return buildElementaryCorrectionPrompt(params);
+}
+
 function parseModelJson(rawText: string) {
   const trimmed = String(rawText || "").trim();
   const unfenced = trimmed
@@ -177,7 +322,8 @@ async function correctSingleSubmission(
     })
     .eq("id", sub.id);
 
-  const prompt = buildElementaryCorrectionPrompt({
+  const prompt = buildWritingPromptByLesson({
+    lessonId: sub.lesson_id || "",
     lessonTitle: sub.lesson_title || sub.lesson_id,
     promptText: sub.prompt_text || "",
     content

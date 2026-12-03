@@ -288,16 +288,56 @@
     const corrections = Array.isArray(reviewJson.corrections) ? reviewJson.corrections : [];
     const ideaAdditions = Array.isArray(reviewJson.idea_additions) ? reviewJson.idea_additions : [];
     const criteria = reviewJson.criteria || {};
+    const bandScores = reviewJson.band_scores && typeof reviewJson.band_scores === "object" ? reviewJson.band_scores : null;
     const revisedVersion = String(reviewJson.revised_version || "").trim();
 
-    const criteriaItems = [
-      { key: "task_fulfillment", label: "Hoàn thành yêu cầu đề" },
-      { key: "vocabulary", label: "Từ vựng & Diễn đạt" },
-      { key: "grammar", label: "Ngữ pháp & Chính tả" }
-    ].filter(item => criteria[item.key]);
+    const isTask1Scored = Boolean(
+      bandScores ||
+        criteria.task_achievement ||
+        criteria.coherence_cohesion ||
+        criteria.lexical_resource ||
+        criteria.grammatical_range
+    );
+
+    const criteriaItems = isTask1Scored
+      ? [
+          { key: "task_achievement", label: "Task Achievement (TA)", score: bandScores && bandScores.task_achievement },
+          { key: "coherence_cohesion", label: "Coherence & Cohesion (CC)", score: bandScores && bandScores.coherence_cohesion },
+          { key: "lexical_resource", label: "Lexical Resource (LR)", score: bandScores && bandScores.lexical_resource },
+          { key: "grammatical_range", label: "Grammatical Range & Accuracy (GRA)", score: bandScores && bandScores.grammatical_range }
+        ].filter(item => criteria[item.key])
+      : [
+          { key: "task_fulfillment", label: "Hoàn thành yêu cầu đề" },
+          { key: "vocabulary", label: "Từ vựng & Diễn đạt" },
+          { key: "grammar", label: "Ngữ pháp & Chính tả" }
+        ].filter(item => criteria[item.key]);
+
+    const fmtBand = v => {
+      const n = Number(v);
+      return isNaN(n) ? "" : n.toFixed(1);
+    };
 
     return `
       <div class="ai-review-panel">
+        ${
+          bandScores && bandScores.overall != null
+            ? `
+          <div class="ai-band-banner">
+            <div class="ai-band-overall-box">
+              <span class="ai-band-overall-label">ƯỚC LƯỢNG BAND</span>
+              <span class="ai-band-overall-num">${escapeHtml(fmtBand(bandScores.overall))}</span>
+              <span class="ai-band-target">Mục tiêu 6.5</span>
+            </div>
+            <div class="ai-band-chips">
+              ${bandScores.task_achievement != null ? `<span class="ai-band-chip">TA <strong>${escapeHtml(fmtBand(bandScores.task_achievement))}</strong></span>` : ""}
+              ${bandScores.coherence_cohesion != null ? `<span class="ai-band-chip">CC <strong>${escapeHtml(fmtBand(bandScores.coherence_cohesion))}</strong></span>` : ""}
+              ${bandScores.lexical_resource != null ? `<span class="ai-band-chip">LR <strong>${escapeHtml(fmtBand(bandScores.lexical_resource))}</strong></span>` : ""}
+              ${bandScores.grammatical_range != null ? `<span class="ai-band-chip">GRA <strong>${escapeHtml(fmtBand(bandScores.grammatical_range))}</strong></span>` : ""}
+            </div>
+          </div>
+        `
+            : ""
+        }
         ${
           reviewJson.overall_comment || criteriaItems.length > 0
             ? `
@@ -306,12 +346,15 @@
             ${
               criteriaItems.length > 0
                 ? `
-                <div class="ai-criteria-grid">
+                <div class="ai-criteria-grid ${isTask1Scored ? "cols-2" : ""}">
                   ${criteriaItems
                     .map(
                       item => `
                       <div class="ai-criteria-item">
-                        <div class="ai-criteria-label">${escapeHtml(item.label)}</div>
+                        <div class="ai-criteria-label">
+                          <span>${escapeHtml(item.label)}</span>
+                          ${item.score != null ? `<span class="ai-criteria-score">${escapeHtml(fmtBand(item.score))}</span>` : ""}
+                        </div>
                         <div class="ai-criteria-text">${escapeHtml(criteria[item.key])}</div>
                       </div>
                     `

@@ -7,7 +7,10 @@
   const THEORY = window.READING_THEORY;
   const GUIDES = window.READING_GUIDES;
   const EXERCISES = window.READING_EXERCISES || [];
-  const WRITING_UNITS = window.WRITING_UNITS || [];
+  const WRITING_BASIC_UNITS = (window.WRITING_UNITS || []).map(u => ({ ...u, stage: 1 }));
+  const WRITING_TASK1_UNITS = (window.WRITING_TASK1_UNITS || []).map(u => ({ ...u, stage: 2 }));
+  const WRITING_UNITS = [...WRITING_BASIC_UNITS, ...WRITING_TASK1_UNITS];
+  const TASK1_CHARTS = window.TASK1_CHARTS || null;
   const CLOUD = window.ReadingCloud || null;
   const STORAGE_KEY = "ielts_reading_tinh_gon_v1";
 
@@ -316,6 +319,8 @@
     currentWritingUnitId: WRITING_UNITS[0] ? WRITING_UNITS[0].id : "wr-unit-1",
     currentWritingSection: "vocabulary", // "vocabulary" | "phrases" | "writing"
     currentWritingPart: "A",
+    writingHubStage: "all", // "all" | "basic" | "task1"
+    t1ChecklistState: {},
     activeReorderKey: "",
     wrDetailsOpen: {},
     sidebarCollapsed: initialSidebarCollapsed,
@@ -323,6 +328,7 @@
     sbTheoryCollapsed: true,
     sbReadingCollapsed: true,
     sbWritingCollapsed: true,
+    sbTask1Collapsed: true,
     sbGapCollapsed: false,
     sbMatchCollapsed: false,
     sbMcqCollapsed: false,
@@ -345,6 +351,8 @@
     workedExampleShowAnswers: true,
     // Modals
     vocabModalOpen: false,
+    zoomImgSrc: "",
+    zoomImgCaption: "",
     vocabModalTab: "list", // "list" | "flashcard"
     vocabSearchQuery: "",
     flashcardIndex: 0,
@@ -418,6 +426,15 @@
     { key: "writing", num: "3", label: "Writing", labelVi: "Luyện viết" }
   ];
 
+  function getWritingSectionsForUnit(unit) {
+    const custom = unit && unit.sectionLabels;
+    if (!custom) return WRITING_SECTIONS;
+    return WRITING_SECTIONS.map(s => {
+      const ov = custom[s.key];
+      return ov ? { ...s, label: ov.label || s.label, labelVi: ov.labelVi || s.labelVi } : s;
+    });
+  }
+
   function getCurrentWritingUnit() {
     return WRITING_UNITS.find(u => u.id === state.currentWritingUnitId) || WRITING_UNITS[0] || null;
   }
@@ -429,8 +446,9 @@
     return WRITING_SECTIONS.filter(s => p.completedSections.includes(s.key)).length;
   }
 
-  function getCompletedWritingUnitsCount() {
-    return WRITING_UNITS.filter(u => getWritingUnitDoneSectionsCount(u.id) >= 3).length;
+  function getCompletedWritingUnitsCount(list) {
+    const arr = Array.isArray(list) ? list : WRITING_UNITS;
+    return arr.filter(u => getWritingUnitDoneSectionsCount(u.id) >= 3).length;
   }
 
   function getSubmittedWritingEssaysList() {
@@ -2058,12 +2076,26 @@
     if (viewName === "reading-hub" || viewName === "part-topics" || viewName === "practice") {
       state.sbReadingCollapsed = false;
       state.sbWritingCollapsed = true;
-    } else if (viewName === "writing-hub" || viewName === "writing-lesson") {
-      state.sbWritingCollapsed = false;
+      state.sbTask1Collapsed = true;
+    } else if (viewName === "writing-lesson") {
+      const curUnit = getCurrentWritingUnit();
+      const isTask1 = Boolean(curUnit && curUnit.stage === 2);
       state.sbReadingCollapsed = true;
+      state.sbWritingCollapsed = isTask1;
+      state.sbTask1Collapsed = !isTask1;
+    } else if (viewName === "writing-hub") {
+      state.sbReadingCollapsed = true;
+      if (state.writingHubStage === "task1") {
+        state.sbTask1Collapsed = false;
+        state.sbWritingCollapsed = true;
+      } else {
+        state.sbWritingCollapsed = false;
+        state.sbTask1Collapsed = state.writingHubStage === "basic";
+      }
     } else if (viewName === "home") {
       state.sbReadingCollapsed = true;
       state.sbWritingCollapsed = true;
+      state.sbTask1Collapsed = true;
     }
   }
 
@@ -2071,12 +2103,14 @@
     const stu = getActiveStudent();
     const readingDone = getCompletedExercisesCount();
     const readingTotal = EXERCISES.length;
-    const writingDone = getCompletedWritingUnitsCount();
-    const writingTotal = WRITING_UNITS.length;
+    const basicDone = getCompletedWritingUnitsCount(WRITING_BASIC_UNITS);
+    const basicTotal = WRITING_BASIC_UNITS.length;
+    const task1Done = getCompletedWritingUnitsCount(WRITING_TASK1_UNITS);
+    const task1Total = WRITING_TASK1_UNITS.length;
     const essaysCount = getSubmittedWritingEssaysList().length;
     const vocabCount = Array.isArray(stu.savedVocab) ? stu.savedVocab.length : 0;
-    const totalDone = readingDone + writingDone;
-    const totalAll = readingTotal + writingTotal;
+    const totalDone = readingDone + basicDone + task1Done;
+    const totalAll = readingTotal + basicTotal + task1Total;
     const pct = totalAll > 0 ? Math.min(100, Math.round((totalDone / totalAll) * 100)) : 0;
 
     const readingParts = [
@@ -2086,9 +2120,42 @@
       { id: "matching-info", code: "D4", label: "Matching Info", list: getExercisesByPart("matching-info") }
     ];
 
+    const curWrUnit = getCurrentWritingUnit();
     const isReadingActive =
       state.view === "reading-hub" || state.view === "part-topics" || state.view === "practice";
-    const isWritingActive = state.view === "writing-hub" || state.view === "writing-lesson";
+    const isBasicWritingActive =
+      (state.view === "writing-hub" && state.writingHubStage !== "task1") ||
+      (state.view === "writing-lesson" && curWrUnit && curWrUnit.stage !== 2);
+    const isTask1Active =
+      (state.view === "writing-hub" && state.writingHubStage === "task1") ||
+      (state.view === "writing-lesson" && curWrUnit && curWrUnit.stage === 2);
+
+    const task1Foundation = WRITING_TASK1_UNITS.filter(u => u.track === "foundation");
+    const task1Exam = WRITING_TASK1_UNITS.filter(u => u.track === "exam");
+
+    const renderUnitBtn = u => {
+      const secDone = getWritingUnitDoneSectionsCount(u.id);
+      const isDone = secDone >= 3;
+      const isAct = state.view === "writing-lesson" && state.currentWritingUnitId === u.id;
+      return `
+        <button
+          type="button"
+          class="vs-sb-lesson-btn ${isDone ? "submitted" : ""} ${isAct ? "active" : ""}"
+          data-open-writing-unit="${escapeHtml(u.id)}"
+          title="${u.stage === 2 ? "Bài" : "Unit"} ${escapeHtml(u.number)}: ${escapeHtml(u.titleEn)} (${escapeHtml(u.titleVi)})"
+        >
+          <span class="vs-sb-num">${escapeHtml(u.number)}</span>
+          <span class="vs-sb-topic-text">${escapeHtml(u.titleEn)}</span>
+          ${
+            isDone
+              ? `<span class="vs-sb-mini-prog">✓</span>`
+              : secDone > 0
+                ? `<span class="vs-sb-mini-prog">${secDone}/3</span>`
+                : ""
+          }
+        </button>
+      `;
+    };
 
     return `
       <div class="ej-sidebar-backdrop" id="ej-sidebar-backdrop"></div>
@@ -2218,54 +2285,63 @@
             </div>
           </div>
 
-          <!-- SKILL 2: WRITING -->
+          <!-- SKILL 2A: WRITING STAGE 1 (BASIC A1-A2) -->
           <div class="vs-sb-card ${state.sbWritingCollapsed ? "collapsed" : ""}">
             <div class="vs-sb-card-head">
               <button
                 type="button"
-                class="ej-sb-item vs-sb-head-btn ${isWritingActive ? "active" : ""}"
-                data-sb-nav="writing-hub"
-                title="Writing (${writingDone}/${writingTotal})"
+                class="ej-sb-item vs-sb-head-btn ${isBasicWritingActive ? "active" : ""}"
+                data-sb-nav="writing-hub-basic"
+                title="Giai đoạn 1: Viết cơ bản (${basicDone}/${basicTotal})"
               >
-                <span class="vs-sb-task-pill wr-pill">W</span>
-                <span class="ej-sb-label">Writing (${writingDone}/${writingTotal})</span>
+                <span class="vs-sb-task-pill wr-pill">W1</span>
+                <span class="ej-sb-label">Viết cơ bản (${basicDone}/${basicTotal})</span>
               </button>
               <button
                 type="button"
                 class="vs-sb-acc-toggle"
                 id="btn-sb-writing-acc"
                 aria-expanded="${state.sbWritingCollapsed ? "false" : "true"}"
-                title="Đóng / Mở danh sách Writing"
+                title="Đóng / Mở danh sách Viết cơ bản"
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
             </div>
 
             <div class="vs-sb-card-list">
-              <div class="vs-sb-subdivider">WRITING · ${writingTotal} CHỦ ĐỀ CƠ BẢN</div>
-              ${WRITING_UNITS.map(u => {
-                const secDone = getWritingUnitDoneSectionsCount(u.id);
-                const isDone = secDone >= 3;
-                const isAct = state.view === "writing-lesson" && state.currentWritingUnitId === u.id;
-                return `
-                  <button
-                    type="button"
-                    class="vs-sb-lesson-btn ${isDone ? "submitted" : ""} ${isAct ? "active" : ""}"
-                    data-open-writing-unit="${escapeHtml(u.id)}"
-                    title="Unit ${escapeHtml(u.number)}: ${escapeHtml(u.titleEn)} (${escapeHtml(u.titleVi)})"
-                  >
-                    <span class="vs-sb-num">${escapeHtml(u.number)}</span>
-                    <span class="vs-sb-topic-text">${escapeHtml(u.titleEn)}</span>
-                    ${
-                      isDone
-                        ? `<span class="vs-sb-mini-prog">✓</span>`
-                        : secDone > 0
-                          ? `<span class="vs-sb-mini-prog">${secDone}/3</span>`
-                          : ""
-                    }
-                  </button>
-                `;
-              }).join("")}
+              <div class="vs-sb-subdivider">GIAI ĐOẠN 1 · VIẾT CƠ BẢN (${basicTotal} BÀI)</div>
+              ${WRITING_BASIC_UNITS.map(renderUnitBtn).join("")}
+            </div>
+          </div>
+
+          <!-- SKILL 2B: WRITING STAGE 2 (IELTS WRITING TASK 1 · BAND 6.5) -->
+          <div class="vs-sb-card ${state.sbTask1Collapsed ? "collapsed" : ""}">
+            <div class="vs-sb-card-head">
+              <button
+                type="button"
+                class="ej-sb-item vs-sb-head-btn ${isTask1Active ? "active" : ""}"
+                data-sb-nav="writing-hub-task1"
+                title="Giai đoạn 2: IELTS Writing Task 1 (${task1Done}/${task1Total})"
+              >
+                <span class="vs-sb-task-pill t1-pill">W2</span>
+                <span class="ej-sb-label">IELTS Task 1 (${task1Done}/${task1Total})</span>
+              </button>
+              <button
+                type="button"
+                class="vs-sb-acc-toggle"
+                id="btn-sb-task1-acc"
+                aria-expanded="${state.sbTask1Collapsed ? "false" : "true"}"
+                title="Đóng / Mở danh sách IELTS Writing Task 1"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+
+            <div class="vs-sb-card-list">
+              <div class="vs-sb-subdivider">CHẶNG 1 · NỀN TẢNG TASK 1 (01–04)</div>
+              ${task1Foundation.map(renderUnitBtn).join("")}
+              <div class="vs-sb-subdivider" style="margin-top:6px;">CHẶNG 2 · 7 DẠNG ĐỀ IELTS (05–11)</div>
+              ${task1Exam.map(renderUnitBtn).join("")}
             </div>
           </div>
         </nav>
@@ -2334,7 +2410,7 @@
             <span>Writing</span>
           </button>
           <div class="wr-topbar-title-wrap">
-            <span class="wr-topbar-unit-tag">Unit ${escapeHtml(wrUnit.number)}</span>
+            <span class="wr-topbar-unit-tag ${wrUnit.stage === 2 ? "t1-tag" : ""}">${wrUnit.stage === 2 ? `Task 1 · Bài ${escapeHtml(wrUnit.number)}` : `Unit ${escapeHtml(wrUnit.number)}`}</span>
             <h1 class="header-topic-name">${escapeHtml(wrUnit.titleEn)}</h1>
           </div>
         </div>
@@ -2560,20 +2636,19 @@
             </div>
 
             <h2 class="topic-card-title">Luyện Kỹ Năng Writing</h2>
-            <div class="topic-card-vi">${writingTotal} Chủ đề · Vocabulary · Phrases · Writing</div>
+            <div class="topic-card-vi">2 Giai đoạn · ${WRITING_BASIC_UNITS.length} bài Cơ bản + ${WRITING_TASK1_UNITS.length} bài IELTS Task 1 (Band 6.5)</div>
             <p class="topic-card-desc">
-              Xây dựng kỹ năng viết chắc chắn qua 3 bước trong mỗi bài: học Từ vựng trọng tâm (Vocabulary), Cụm từ diễn đạt (Phrases) và thực hành Viết bài hoàn chỉnh (Writing) kèm dàn ý &amp; bài mẫu.
+              Lộ trình đi từ gốc đến viết hoàn chỉnh IELTS Writing Task 1: <strong>Giai đoạn 1</strong> xây nền từ vựng &amp; viết đoạn cơ bản, <strong>Giai đoạn 2</strong> luyện từng bước Intro, Overview, Xu hướng, So sánh và 7 dạng biểu đồ đề thi thực tế.
             </p>
 
             <ul class="topic-questions-preview">
-              <li><span class="preview-q-num">01–03.</span><span>Greetings &amp; Introductions · Countries &amp; Languages · Numbers, Dates &amp; Time</span></li>
-              <li><span class="preview-q-num">04–06.</span><span>Family &amp; Friends · Physical Appearance · Feelings &amp; Emotions</span></li>
-              <li><span class="preview-q-num">07–08.</span><span>Jobs &amp; Occupations · Daily Routines</span></li>
-              <li><span class="preview-q-num">09–10.</span><span>House &amp; Rooms · Furniture &amp; Household Items</span></li>
+              <li><span class="preview-q-num">GĐ 1.</span><span><strong>Viết cơ bản (${WRITING_BASIC_UNITS.length} bài)</strong> — Vocabulary · Phrases · Viết đoạn ngắn</span></li>
+              <li><span class="preview-q-num">GĐ 2.</span><span><strong>Chặng 1 Task 1 (Bài 01–04)</strong> — Intro, Overview, Xu hướng &amp; So sánh</span></li>
+              <li><span class="preview-q-num">GĐ 2.</span><span><strong>Chặng 2 Task 1 (Bài 05–11)</strong> — Line, Bar, Pie, Table, Process, Map, Mixed</span></li>
             </ul>
 
             <div class="topic-card-footer">
-              <span>${writingTotal} Bài học · 3 phần mỗi bài</span>
+              <span>${writingTotal} Bài học · Mục tiêu Band 6.5</span>
               <span>Vào luyện Writing →</span>
             </div>
           </article>
@@ -2730,10 +2805,63 @@
   }
 
   // --------------------------------------------------------------------------
-  // VIEW 1C: WRITING HUB (10 UNITS: VOCABULARY · PHRASES · WRITING)
+  // VIEW 1C: WRITING HUB (STAGE 1 BASIC + STAGE 2 IELTS WRITING TASK 1)
   // --------------------------------------------------------------------------
   function renderWritingHubView() {
     const stu = getActiveStudent();
+    const activeStage = state.writingHubStage || "all";
+    const basicDone = getCompletedWritingUnitsCount(WRITING_BASIC_UNITS);
+    const task1Done = getCompletedWritingUnitsCount(WRITING_TASK1_UNITS);
+    const task1Foundation = WRITING_TASK1_UNITS.filter(u => u.track === "foundation");
+    const task1Exam = WRITING_TASK1_UNITS.filter(u => u.track === "exam");
+
+    const renderUnitCard = unit => {
+      const prog = (stu.writingProgress && stu.writingProgress[unit.id]) || { completedSections: [] };
+      const secs = getWritingSectionsForUnit(unit);
+      const doneCount = secs.filter(s => (prog.completedSections || []).includes(s.key)).length;
+      const isAllDone = doneCount >= 3;
+      const counts = getWritingUnitCounts(unit);
+      const isT1 = unit.stage === 2;
+
+      return `
+        <article class="topic-card wr-unit-card ${isT1 ? "t1-unit-card" : ""}" data-open-writing-unit="${escapeHtml(unit.id)}">
+          <div class="topic-card-top">
+            <div class="topic-num-badge ${isT1 ? (unit.track === "exam" ? "t1-exam-badge" : "t1-found-badge") : ""}">${escapeHtml(unit.number)}</div>
+            <span class="topic-progress-tag ${isAllDone ? "done" : doneCount > 0 ? "warn" : ""}">
+              ${isAllDone ? "Hoàn thành 3/3 ✓" : doneCount > 0 ? `Đã học ${doneCount}/3 phần` : isT1 && unit.isFullTask1 ? "Bài 150+ từ · Band 6.5" : "3 phần học"}
+            </span>
+          </div>
+
+          <h2 class="topic-card-title">${escapeHtml(unit.titleEn)}</h2>
+          <div class="topic-card-vi">${escapeHtml(unit.titleVi)}</div>
+          <p class="topic-card-desc">${escapeHtml(unit.description)}</p>
+
+          <div class="wr-unit-sec-pills">
+            ${secs
+              .map(sec => {
+                const secDone = (prog.completedSections || []).includes(sec.key);
+                return `
+                  <button
+                    type="button"
+                    class="wr-unit-sec-chip ${secDone ? "done" : ""}"
+                    data-open-writing-unit="${escapeHtml(unit.id)}"
+                    data-open-writing-sec="${sec.key}"
+                  >
+                    <span>${secDone ? "✓" : sec.num + "."}</span>
+                    <span>${escapeHtml(sec.label)}</span>
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+
+          <div class="topic-card-footer">
+            <span>${isT1 ? (unit.isFullTask1 ? "Biểu đồ + Khung bài + Bài mẫu 6.5" : "Công thức + Bài tập + Viết ngắn") : `${counts.vocabWords} từ · ${counts.phraseWords} cụm · ${counts.writingEx} bài viết`}</span>
+            <span>${doneCount > 0 ? "Học tiếp →" : "Vào học →"}</span>
+          </div>
+        </article>
+      `;
+    };
 
     return `
       <main class="home-container">
@@ -2746,59 +2874,81 @@
 
         <div class="home-header-block">
           <div>
-            <div class="home-eyebrow">KỸ NĂNG VIẾT · VOCABULARY · PHRASES · WRITING</div>
+            <div class="home-eyebrow">KỸ NĂNG VIẾT · LỘ TRÌNH TỪ CƠ BẢN ĐẾN IELTS TASK 1 (BAND 6.5)</div>
             <h1 class="home-h1">LUYỆN KỸ NĂNG WRITING (${WRITING_UNITS.length} BÀI HỌC)</h1>
             <p class="home-desc">
-              Mỗi bài học gồm 3 phần liền mạch: <strong>1. Vocabulary</strong> (Từ vựng + nghe US/UK), <strong>2. Phrases</strong> (Cụm từ &amp; câu mẫu) và <strong>3. Writing</strong> (Dàn ý gợi ý + thực hành viết đoạn kèm bài mẫu).
+              Học theo đúng trình tự: <strong>Giai đoạn 1 (Viết cơ bản)</strong> xây nền câu &amp; đoạn ngắn → <strong>Giai đoạn 2 (IELTS Writing Task 1)</strong> đi từng bước từ Intro, Overview, Xu hướng, So sánh đến viết hoàn chỉnh 7 dạng biểu đồ đề thi thực tế.
             </p>
           </div>
         </div>
 
-        <div class="topics-grid">
-          ${WRITING_UNITS.map(unit => {
-            const prog = (stu.writingProgress && stu.writingProgress[unit.id]) || { completedSections: [] };
-            const doneCount = WRITING_SECTIONS.filter(s => (prog.completedSections || []).includes(s.key)).length;
-            const isAllDone = doneCount >= 3;
-            const counts = getWritingUnitCounts(unit);
-
-            return `
-              <article class="topic-card wr-unit-card" data-open-writing-unit="${escapeHtml(unit.id)}">
-                <div class="topic-card-top">
-                  <div class="topic-num-badge">${escapeHtml(unit.number)}</div>
-                  <span class="topic-progress-tag ${isAllDone ? "done" : doneCount > 0 ? "warn" : ""}">
-                    ${isAllDone ? "Hoàn thành 3/3 ✓" : doneCount > 0 ? `Đã học ${doneCount}/3 phần` : "3 phần học"}
-                  </span>
-                </div>
-
-                <h2 class="topic-card-title">${escapeHtml(unit.titleEn)}</h2>
-                <div class="topic-card-vi">${escapeHtml(unit.titleVi)}</div>
-                <p class="topic-card-desc">${escapeHtml(unit.description)}</p>
-
-                <div class="wr-unit-sec-pills">
-                  ${WRITING_SECTIONS.map(sec => {
-                    const secDone = (prog.completedSections || []).includes(sec.key);
-                    return `
-                      <button
-                        type="button"
-                        class="wr-unit-sec-chip ${secDone ? "done" : ""}"
-                        data-open-writing-unit="${escapeHtml(unit.id)}"
-                        data-open-writing-sec="${sec.key}"
-                      >
-                        <span>${secDone ? "✓" : sec.num + "."}</span>
-                        <span>${escapeHtml(sec.label)}</span>
-                      </button>
-                    `;
-                  }).join("")}
-                </div>
-
-                <div class="topic-card-footer">
-                  <span>${counts.vocabWords} từ · ${counts.phraseWords} cụm · ${counts.writingEx} bài viết</span>
-                  <span>${doneCount > 0 ? "Học tiếp →" : "Vào học →"}</span>
-                </div>
-              </article>
-            `;
-          }).join("")}
+        <div class="wr-stage-tabs" role="tablist" aria-label="Chọn giai đoạn Writing">
+          <button type="button" class="wr-stage-tab ${activeStage === "all" ? "active" : ""}" data-wr-stage-tab="all">
+            Tất cả lộ trình (${WRITING_UNITS.length})
+          </button>
+          <button type="button" class="wr-stage-tab ${activeStage === "basic" ? "active" : ""}" data-wr-stage-tab="basic">
+            Giai đoạn 1 · Viết cơ bản (${basicDone}/${WRITING_BASIC_UNITS.length})
+          </button>
+          <button type="button" class="wr-stage-tab ${activeStage === "task1" ? "active" : ""}" data-wr-stage-tab="task1">
+            Giai đoạn 2 · IELTS Task 1 — Band 6.5 (${task1Done}/${WRITING_TASK1_UNITS.length})
+          </button>
         </div>
+
+        ${
+          activeStage === "all" || activeStage === "task1"
+            ? `
+          <section class="wr-stage-section">
+            <div class="wr-stage-banner t1">
+              <div>
+                <span class="wr-stage-pill t1">GIAI ĐOẠN 2 · MỤC TIÊU BAND 6.5</span>
+                <h2 class="wr-stage-title">IELTS Writing Task 1 — Lộ trình từng bước (11 bài)</h2>
+                <p class="wr-stage-sub">Dành cho học viên mới hoàn thành viết cơ bản: nắm chắc 4 viên gạch nền tảng rồi thực hành đầy đủ cả 7 dạng biểu đồ học thuật.</p>
+              </div>
+              <span class="topic-progress-tag ${task1Done === WRITING_TASK1_UNITS.length ? "done" : ""}">Đã xong ${task1Done}/${WRITING_TASK1_UNITS.length}</span>
+            </div>
+
+            <div class="wr-track-heading">
+              <span class="wr-track-badge">CHẶNG 1</span>
+              <strong>Nền tảng IELTS Task 1 (Bài 01–04)</strong>
+              <span>— Paraphrase Mở bài · Viết Overview · Ngôn ngữ Xu hướng · Ngôn ngữ So sánh</span>
+            </div>
+            <div class="topics-grid" style="margin-bottom:24px;">
+              ${task1Foundation.map(renderUnitCard).join("")}
+            </div>
+
+            <div class="wr-track-heading">
+              <span class="wr-track-badge exam">CHẶNG 2</span>
+              <strong>Thực hành 7 dạng đề IELTS Task 1 (Bài 05–11)</strong>
+              <span>— Biểu đồ vector chuẩn + Khung bài 4 đoạn + Bài mẫu Band 6.5–7.0 dịch từng câu</span>
+            </div>
+            <div class="topics-grid">
+              ${task1Exam.map(renderUnitCard).join("")}
+            </div>
+          </section>
+        `
+            : ""
+        }
+
+        ${
+          activeStage === "all" || activeStage === "basic"
+            ? `
+          <section class="wr-stage-section">
+            <div class="wr-stage-banner">
+              <div>
+                <span class="wr-stage-pill">GIAI ĐOẠN 1 · NỀN TẢNG A1–A2</span>
+                <h2 class="wr-stage-title">Viết Tiếng Anh Cơ Bản (${WRITING_BASIC_UNITS.length} chủ đề đầu)</h2>
+                <p class="wr-stage-sub">Mỗi bài gồm 3 phần liền mạch: 1. Vocabulary → 2. Phrases → 3. Writing đoạn ngắn 40–80 từ.</p>
+              </div>
+              <span class="topic-progress-tag ${basicDone === WRITING_BASIC_UNITS.length ? "done" : ""}">Đã xong ${basicDone}/${WRITING_BASIC_UNITS.length}</span>
+            </div>
+
+            <div class="topics-grid">
+              ${WRITING_BASIC_UNITS.map(renderUnitCard).join("")}
+            </div>
+          </section>
+        `
+            : ""
+        }
       </main>
     `;
   }
@@ -2896,10 +3046,16 @@
         </header>
 
         ${
+          part.visualKey && TASK1_CHARTS
+            ? TASK1_CHARTS.render(part.visualKey)
+            : ""
+        }
+
+        ${
           part.intro || (part.bullets && part.bullets.length > 0) || part.writingSteps
             ? `
           <div class="wr-prose-block">
-            ${part.intro ? `<p class="wr-intro-text">${escapeHtml(part.intro)}</p>` : ""}
+            ${part.intro ? `<p class="wr-intro-text">${part.intro}</p>` : ""}
             ${
               part.bullets && part.bullets.length > 0
                 ? `<ul class="wr-bullet-list">${part.bullets.map(b => `<li>${b}</li>`).join("")}</ul>`
@@ -3050,6 +3206,103 @@
               `
                   : ""
               }
+            </div>
+          </details>
+        `;
+              })()
+            : ""
+        }
+
+        ${
+          Array.isArray(part.outlineSteps) && part.outlineSteps.length > 0
+            ? (() => {
+                const outlineKey = `t1outline__${unit.id}__${part.code}`;
+                const isOpen = state.wrDetailsOpen[outlineKey] !== undefined ? Boolean(state.wrDetailsOpen[outlineKey]) : true;
+                return `
+          <details class="wr-outline-accordion" data-wr-details-key="${escapeHtml(outlineKey)}" ${isOpen ? "open" : ""}>
+            <summary class="wr-outline-summary">
+              <span>📋 Dàn ý gợi ý từng đoạn (Band 6.5)</span>
+            </summary>
+            <div class="wr-outline-body">
+              <div class="t1-outline-stack">
+                ${part.outlineSteps
+                  .map(
+                    st => `
+                  <div class="t1-outline-card">
+                    <div class="t1-outline-label">${escapeHtml(st.label)}</div>
+                    <div class="t1-outline-en">${escapeHtml(st.en)}</div>
+                    ${st.vi ? `<div class="t1-outline-vi">${escapeHtml(st.vi)}</div>` : ""}
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </details>
+        `;
+              })()
+            : ""
+        }
+
+        ${
+          Array.isArray(part.checklist) && part.checklist.length > 0
+            ? `
+          <div class="t1-checklist-box">
+            <div class="t1-checklist-title">✅ Checklist tự kiểm tra trước khi nộp bài</div>
+            <div class="t1-checklist-list">
+              ${part.checklist
+                .map((item, idx) => {
+                  const ckKey = `${unit.id}_${idx}`;
+                  const checked = Boolean(state.t1ChecklistState[ckKey]);
+                  return `
+                    <label class="t1-check-row ${checked ? "is-checked" : ""}">
+                      <input type="checkbox" data-t1-check="${escapeHtml(ckKey)}" ${checked ? "checked" : ""} />
+                      <span>${escapeHtml(item)}</span>
+                    </label>
+                  `;
+                })
+                .join("")}
+            </div>
+          </div>
+        `
+            : ""
+        }
+
+        ${
+          Array.isArray(part.modelParagraphs) && part.modelParagraphs.length > 0
+            ? (() => {
+                const modelKey = `t1model__${unit.id}__${part.code}`;
+                const isOpen = Boolean(state.wrDetailsOpen[modelKey]);
+                return `
+          <details class="wr-outline-accordion t1-model-accordion" data-wr-details-key="${escapeHtml(modelKey)}" ${isOpen ? "open" : ""}>
+            <summary class="wr-outline-summary">
+              <span>✨ Bài mẫu Band 6.5–7.0 (Bấm vào từng câu để xem dịch tiếng Việt)</span>
+            </summary>
+            <div class="wr-outline-body">
+              <div class="t1-model-hint">🌐 Bấm vào bất kỳ câu tiếng Anh nào bên dưới để hiện / ẩn bản dịch tiếng Việt ngay kế bên.</div>
+              <div class="t1-model-paragraphs">
+                ${part.modelParagraphs
+                  .map(
+                    mp => `
+                  <div class="t1-model-para">
+                    <span class="t1-model-tag">${escapeHtml(mp.tag)}</span>
+                    <div class="t1-model-text">
+                      ${(mp.sentences || [])
+                        .map(sent => {
+                          const isTransOpen = Boolean(state.revealedTranslations[sent.id]);
+                          return `<span class="passage-sentence translate-ready" data-wk-sentence-id="${escapeHtml(sent.id)}" title="Bấm để xem/ẩn bản dịch">${escapeHtml(sent.en)}</span>${
+                            isTransOpen
+                              ? ` <span class="sent-vi-inline" data-wk-sentence-id="${escapeHtml(sent.id)}" title="Bấm để ẩn bản dịch">${escapeHtml(sent.vi)}</span>`
+                              : ""
+                          } `;
+                        })
+                        .join("")}
+                    </div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
             </div>
           </details>
         `;
@@ -3545,8 +3798,9 @@
     const unit = getCurrentWritingUnit();
     if (!unit) return renderWritingHubView();
     const prog = ensureWritingUnitProgress(unit.id);
+    const unitSections = getWritingSectionsForUnit(unit);
     const secKey = state.currentWritingSection || "vocabulary";
-    const secMeta = WRITING_SECTIONS.find(s => s.key === secKey) || WRITING_SECTIONS[0];
+    const secMeta = unitSections.find(s => s.key === secKey) || unitSections[0];
     const secObj = unit.sections[secKey];
     const partsMap = (secObj && secObj.parts) || {};
     const partKeys = Object.keys(partsMap);
@@ -3631,11 +3885,12 @@
 
       <nav class="practice-bottom-nav" aria-label="Điều hướng bài học Writing">
         <div class="bottom-q-pills">
-          <span class="bottom-part-text">Unit ${escapeHtml(unit.number)}</span>
-          ${WRITING_SECTIONS.map(s => {
-            const isAct = s.key === secKey;
-            const isDone = prog.completedSections.includes(s.key);
-            return `
+          <span class="bottom-part-text">${unit.stage === 2 ? `Bài ${escapeHtml(unit.number)}` : `Unit ${escapeHtml(unit.number)}`}</span>
+          ${unitSections
+            .map(s => {
+              const isAct = s.key === secKey;
+              const isDone = prog.completedSections.includes(s.key);
+              return `
               <button
                 type="button"
                 class="q-pill-btn wr-bottom-sec-pill ${isAct ? "active" : ""} ${isDone ? "done" : ""}"
@@ -3643,7 +3898,8 @@
                 title="${escapeHtml(s.num + ". " + s.label)}"
               >${s.num}. ${escapeHtml(s.label)}</button>
             `;
-          }).join("")}
+            })
+            .join("")}
           <span class="bottom-q-counter">Đã học ${secDoneTotal}/3 phần</span>
         </div>
 
@@ -5033,6 +5289,22 @@
       `;
     }
 
+    if (state.zoomImgSrc) {
+      html += `
+        <div class="modal-backdrop t1-zoom-backdrop" id="t1-zoom-backdrop">
+          <div class="t1-zoom-panel" onclick="event.stopPropagation()">
+            <div class="t1-zoom-head">
+              <span class="t1-zoom-title">${escapeHtml(state.zoomImgCaption || "Đề thi IELTS Writing Task 1")}</span>
+              <button type="button" class="close-modal-btn" id="btn-close-zoom-modal">✕</button>
+            </div>
+            <div class="t1-zoom-body">
+              <img src="${escapeHtml(state.zoomImgSrc)}" alt="${escapeHtml(state.zoomImgCaption || "")}" class="t1-zoom-full-img" />
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     return html;
   }
 
@@ -5427,7 +5699,16 @@
       btn.onclick = () => {
         stopSpeech();
         const target = btn.getAttribute("data-sb-nav");
-        state.view = target || "home";
+        if (target === "writing-hub-basic") {
+          state.writingHubStage = "basic";
+          state.view = "writing-hub";
+        } else if (target === "writing-hub-task1") {
+          state.writingHubStage = "task1";
+          state.view = "writing-hub";
+        } else {
+          if (target === "writing-hub") state.writingHubStage = "all";
+          state.view = target || "home";
+        }
         state.prevDashboardView = state.view;
         syncSidebarSkillAccordion(state.view);
         state.mobileSidebarOpen = false;
@@ -5435,6 +5716,41 @@
         state.accountMenuOpen = false;
         renderApp();
         window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    });
+
+    document.querySelectorAll("[data-wr-stage-tab]").forEach(btn => {
+      btn.onclick = () => {
+        state.writingHubStage = btn.getAttribute("data-wr-stage-tab") || "all";
+        syncSidebarSkillAccordion("writing-hub");
+        renderApp();
+      };
+    });
+
+    document.querySelectorAll("[data-zoom-img]").forEach(img => {
+      img.onclick = () => {
+        state.zoomImgSrc = img.getAttribute("data-zoom-img") || "";
+        state.zoomImgCaption = img.getAttribute("data-zoom-caption") || "";
+        renderApp();
+      };
+    });
+
+    const zoomBackdrop = document.getElementById("t1-zoom-backdrop");
+    const btnCloseZoom = document.getElementById("btn-close-zoom-modal");
+    const closeZoom = () => {
+      state.zoomImgSrc = "";
+      state.zoomImgCaption = "";
+      renderApp();
+    };
+    if (zoomBackdrop) zoomBackdrop.onclick = closeZoom;
+    if (btnCloseZoom) btnCloseZoom.onclick = closeZoom;
+
+    document.querySelectorAll("[data-t1-check]").forEach(chk => {
+      chk.onchange = e => {
+        const k = chk.getAttribute("data-t1-check");
+        if (k) state.t1ChecklistState[k] = Boolean(e.target.checked);
+        const row = chk.closest(".t1-check-row");
+        if (row) row.classList.toggle("is-checked", Boolean(e.target.checked));
       };
     });
 
@@ -5508,7 +5824,10 @@
       btnReadingAcc.onclick = e => {
         e.stopPropagation();
         state.sbReadingCollapsed = !state.sbReadingCollapsed;
-        if (!state.sbReadingCollapsed) state.sbWritingCollapsed = true;
+        if (!state.sbReadingCollapsed) {
+          state.sbWritingCollapsed = true;
+          state.sbTask1Collapsed = true;
+        }
         renderApp();
       };
     }
@@ -5518,7 +5837,23 @@
       btnWritingAcc.onclick = e => {
         e.stopPropagation();
         state.sbWritingCollapsed = !state.sbWritingCollapsed;
-        if (!state.sbWritingCollapsed) state.sbReadingCollapsed = true;
+        if (!state.sbWritingCollapsed) {
+          state.sbReadingCollapsed = true;
+          state.sbTask1Collapsed = true;
+        }
+        renderApp();
+      };
+    }
+
+    const btnTask1Acc = document.getElementById("btn-sb-task1-acc");
+    if (btnTask1Acc) {
+      btnTask1Acc.onclick = e => {
+        e.stopPropagation();
+        state.sbTask1Collapsed = !state.sbTask1Collapsed;
+        if (!state.sbTask1Collapsed) {
+          state.sbReadingCollapsed = true;
+          state.sbWritingCollapsed = true;
+        }
         renderApp();
       };
     }

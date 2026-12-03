@@ -5621,3 +5621,667 @@ button, input, select, textarea {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   8. STAGE 2: IELTS WRITING TASK 1 (BAND 6.5 CURRICULUM & VECTOR VISUALS)
+   ========================================================================== */
+
+.vs-sb-task-pill.t1-pill {
+  background: #FEF08A;
+  color: #18181B;
+}
+
+.ej-sb-item.active .vs-sb-task-pill.t1-pill {
+  background: #FEF08A;
+  border-color: #FEF08A;
+  color: #18181B;
+}
+
+.wr-topbar-unit-tag.t1-tag {
+  background: #FEF08A;
+  color: #18181B;
+}
+
+/* Writing Hub Stage Tabs & Section Banners */
+.wr-stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.wr-stage-tab {
+  height: 36px;
+  padding: 0 14px;
+  border: 2px solid #18181B;
+  border-radius: 0;
+  background: #FFFFFF;
+  color: #27272A;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.wr-stage-tab:hover {
+  background: #FAF9F6;
+  box-shadow: 2px 2px 0 #18181B;
+}
+
+.wr-stage-tab.active {
+  background: #18181B;
+  color: #FFFFFF;
+  box-shadow: 3px 3px 0 var(--accent-yellow-bright);
+}
+
+.wr-stage-section {
+  margin-bottom: 34px;
+}
+
+.wr-stage-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #FFFFFF;
+  border: 2px solid #18181B;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 #18181B;
+  margin-bottom: 18px;
+}
+
+.wr-stage-banner.t1 {
+  background: #FFFDF5;
+}
+
+.wr-stage-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border: 1.5px solid #18181B;
+  background: #BAE6FD;
+  color: #0C4A6E;
+  margin-bottom: 6px;
+}
+
+.wr-stage-pill.t1 {
+  background: var(--accent-yellow-bright);
+  color: #18181B;
+}
+
+.wr-stage-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: #18181B;
+  margin-bottom: 4px;
+}
+
+.wr-stage-sub {
+  font-size: 13px;
+  color: #52525B;
+  line-height: 1.5;
+}
+
+.wr-track-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  color: #52525B;
+}
+
+.wr-track-heading strong {
+  color: #18181B;
+  font-weight: 800;
+}
+
+.wr-track-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1.5px solid #18181B;
+  background: #F4F1EA;
+  color: #18181B;
+}
+
+.wr-track-badge.exam {
+  background: var(--accent-yellow-bright);
+}
+
+.topic-num-badge.t1-found-badge {
+  background: #F4F1EA;
+  color: #18181B;
+}
+
+.topic-num-badge.t1-exam-badge {
+  background: var(--accent-yellow-bright);
+  color: #18181B;
+}
+
+/* Task 1 Vector Visual Card */
+.t1-visual-card {
+  background: #FFFFFF;
+  border: 2px solid #18181B;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 3px 3px 0 #18181B;
+  margin: 4px 0 6px;
+}
+
+.t1-visual-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid #E4E4E7;
+}
+
+.t1-visual-tag {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  background: #18181B;
+  color: var(--accent-yellow-bright);
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+.t1-visual-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #18181B;
+  line-height: 1.35;
+}
+
+.t1-visual-sub {
+  font-size: 12.2px;
+  color: #52525B;
+}
+
+.t1-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.t1-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #E4E4E7;
+  font-size: 11.8px;
+  color: #3F3F46;
+}
+
+.t1-legend-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 11.8px;
+  color: #3F3F46;
+}
+
+.t1-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.t1-legend-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid #18181B;
+  flex-shrink: 0;
+}
+
+.t1-legend-line {
+  width: 18px;
+  height: 0;
+  display: inline-block;
+}
+
+.t1-legend-line.solid {
+  border-top: 3px solid #18181B;
+}
+
+.t1-legend-line.dashed {
+  border-top: 2px dashed #52525B;
+}
+
+.t1-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #2563EB;
+  display: inline-block;
+}
+
+/* Trend shapes grid */
+.t1-trend-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.t1-trend-mini {
+  background: #FAF9F6;
+  border: 1.5px solid #E4E4E7;
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.t1-trend-svg {
+  width: 78px;
+  height: 52px;
+  display: block;
+  margin: 0 auto 4px;
+}
+
+.t1-trend-vi {
+  font-size: 12px;
+  font-weight: 800;
+  color: #18181B;
+}
+
+.t1-trend-en {
+  font-family: var(--font-mono);
+  font-size: 10.2px;
+  color: #52525B;
+  margin-top: 2px;
+}
+
+/* Pie charts 3-column */
+.t1-pies-3col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.t1-pie-box {
+  text-align: center;
+}
+
+.t1-pie-year {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: #18181B;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.t1-pie-svg {
+  max-width: 155px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Exam Table */
+.t1-exam-table-wrap {
+  overflow-x: auto;
+  border: 1.5px solid #18181B;
+  border-radius: 6px;
+}
+
+.t1-exam-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.6px;
+}
+
+.t1-exam-table th {
+  background: #F4F1EA;
+  color: #18181B;
+  font-weight: 800;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1.5px solid #18181B;
+}
+
+.t1-exam-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #E4E4E7;
+  color: #27272A;
+}
+
+.t1-exam-table tr:last-child td {
+  border-bottom: none;
+}
+
+.t1-num-cell {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* Maps 2-col */
+.t1-maps-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.t1-map-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.t1-map-caption {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1.5px solid #18181B;
+  background: #F4F1EA;
+  color: #18181B;
+}
+
+.t1-map-caption.after {
+  background: var(--accent-yellow-bright);
+}
+
+.t1-map-svg {
+  display: block;
+  border: 1.5px solid #18181B;
+  border-radius: 6px;
+}
+
+/* Mixed layout */
+.t1-mixed-layout {
+  display: grid;
+  grid-template-columns: 175px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+/* Task 1 Outline, Checklist & Click-to-Translate Model Essay */
+.t1-outline-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.t1-outline-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E4E4E7;
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+
+.t1-outline-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #18181B;
+  margin-bottom: 4px;
+}
+
+.t1-outline-en {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #18181B;
+  font-weight: 500;
+}
+
+.t1-outline-vi {
+  font-size: 12.2px;
+  color: #52525B;
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.t1-checklist-box {
+  background: #F0FDF4;
+  border: 1.5px solid #86EFAC;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.t1-checklist-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #14532D;
+  margin-bottom: 8px;
+}
+
+.t1-checklist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.t1-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.8px;
+  line-height: 1.45;
+  color: #166534;
+  cursor: pointer;
+}
+
+.t1-check-row input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: #16A34A;
+  flex-shrink: 0;
+}
+
+.t1-check-row.is-checked span {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+.t1-model-hint {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563EB;
+  margin-bottom: 10px;
+}
+
+.t1-model-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.t1-model-para {
+  background: #FFFFFF;
+  border: 1.5px solid #E4E4E7;
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+
+.t1-model-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #18181B;
+  color: var(--accent-yellow-bright);
+  margin-bottom: 6px;
+}
+
+.t1-model-text {
+  font-size: 13.6px;
+  line-height: 1.7;
+  color: #18181B;
+}
+
+/* Task 1 Band Score Review Banner */
+.ai-band-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #FFFDF5;
+  border: 2px solid #18181B;
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 #18181B;
+  margin-bottom: 12px;
+}
+
+.ai-band-overall-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-band-overall-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #52525B;
+}
+
+.ai-band-overall-num {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 900;
+  padding: 2px 10px;
+  background: var(--accent-yellow-bright);
+  border: 2px solid #18181B;
+  color: #18181B;
+}
+
+.ai-band-target {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #15803D;
+  background: #DCFCE7;
+  border: 1px solid #86EFAC;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.ai-band-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ai-band-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  background: #FFFFFF;
+  border: 1.5px solid #18181B;
+  color: #27272A;
+}
+
+.ai-criteria-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ai-criteria-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ai-criteria-score {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 6px;
+  background: var(--accent-yellow-bright);
+  border: 1px solid #18181B;
+  color: #18181B;
+}
+
+@media (max-width: 720px) {
+  .t1-trend-grid,
+  .t1-pies-3col,
+  .t1-maps-2col,
+  .t1-mixed-layout,
+  .ai-criteria-grid.cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Real Exam Image Card & Lightbox Zoom */
+.t1-exam-img-wrap {
+  margin: 0;
+  background: #FFFFFF;
+  border: 1.5px solid #E4E4E7;
+  border-radius: 6px;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.t1-exam-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  cursor: zoom-in;
+  transition: transform 0.15s ease;
+}
+
+.t1-exam-img:hover {
+  transform: scale(1.01);
+}
+
+.t1-zoom-panel {
+  width: min(960px, 94vw);
+  max-height: 92vh;
+  background: #FFFFFF;
+  border: 2px solid #18181B;
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 #18181B;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.t1-zoom-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #FAF9F6;
+  border-bottom: 2px solid #18181B;
+}
+
+.t1-zoom-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #18181B;
+}
+
+.t1-zoom-body {
+  padding: 14px;
+  overflow: auto;
+  background: #FFFFFF;
+  text-align: center;
+}
+
+.t1-zoom-full-img {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+}
